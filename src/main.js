@@ -1,4 +1,7 @@
-import { bindSdg, initSdg, sdgBadge, sdgLijst, sluitSdg, zetTargets } from "./sdg.js";
+import { bindSdg, initSdg, koppelBegripSluiter, sdgBadge, sdgLijst, sluitSdg, zetTargets } from "./sdg.js";
+import {
+  bindBegrippen, bindBegrippenPagina, initBegrippen, koppelSdgSluiter, paginaBegrippen, sluitBegrip, verrijkBegrippen,
+} from "./begrippen.js";
 import {
   datum, esc, euroDuizend, getal, laadJson, linkify, statusLabel, stemwijzeLabel, uitkomstLabel, veiligUrl,
 } from "./util.js";
@@ -119,6 +122,7 @@ function schil({ titel, gemeente, pagina, inhoud }) {
     <footer class="footer"><div class="wrap">
       Gemeenteraadswijzer is een onafhankelijk overzicht. Feiten komen uit openbare raadsstukken. Samenvattingen en SDG-koppelingen zijn interpretaties.
       Er staan geen scores, rapportcijfers of rangordes van fracties op deze site.
+      <a href="/begrippen">Uitleg van moeilijke woorden</a>
       ${gemeente ? ` Bronnen voor Waalre: besluitenlijsten en stukken via waalre.nl, <a href="https://waalre.bestuurlijkeinformatie.nl">waalre.bestuurlijkeinformatie.nl</a> en iBabs. Gegevens bijgewerkt tot ${esc(staat.waalre?.data?.bijgewerkt || "2026-12-05")}.` : ""}
     </div></footer>`;
 }
@@ -127,6 +131,53 @@ function externe(url, label) {
   const safe = veiligUrl(url);
   if (!safe) return esc(label);
   return `<a href="${esc(safe)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+}
+
+function bronTekst(tekst) {
+  return esc(tekst || "")
+    .replace(/\[([^\]]+)\]\(#b:([A-Za-z0-9._-]+)\)/g, '<a href="/waalre/besluiten/$2">$1</a>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_, label, url) => {
+      const safe = veiligUrl(url.replace(/&amp;/g, "&"));
+      return safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener">${label}</a>` : label;
+    });
+}
+
+function vergelijkNoot() {
+  return `<p class="vergelijk-noot">De jaarstukken 2025 zetten naast Waalre twee gemiddelden. Het eerste is het gemiddelde van 5 Amigo-gemeenten. De jaarstukken noemen die vijf namen niet; ze geven alleen het gemiddelde. De begroting 2027 gebruikt dezelfde vergelijking en noemt: Veldhoven, Son en Breugel, Nuenen, Gerwen en Nederwetten, Vught en Oisterwijk. Dat is gekozen met het AMIGO-algoritme van januari 2025, in afstemming met de auditcommissie. Het tweede gemiddelde is dat van Nederlandse gemeenten met minder dan 25.000 inwoners. Die groep is een grootteklasse, geen lijst met namen. De cijfers komen uit Waarstaatjegemeente.nl, met de stand van voorjaar 2026. De jaarstukken leggen per indicator meestal niet uit waarom Waalre van een gemiddelde afwijkt. Bron: <a href="https://api1.ibabs.eu/publicdownload.aspx?site=Waalre&amp;id=8c58d97c-4f00-4d3a-a3b2-9e83371c72e4">begroting 2027</a> en de jaarstukken 2025.</p>`;
+}
+
+function kantLabel(kant, code) {
+  if (code === "0.10") return kant === "baten" ? "baten, mutaties reserves" : "lasten, mutaties reserves";
+  return kant === "baten" ? "inkomsten" : kant === "lasten" ? "uitgaven" : kant || "";
+}
+
+function verschilTekst(rij) {
+  if (rij.r2025 == null || rij.gewijzigd == null) return "—";
+  const delta = Number(rij.r2025) - Number(rij.gewijzigd);
+  if (!delta) return "gelijk aan begroot";
+  const bedrag = euroDuizend(Math.abs(delta));
+  if (rij.code === "0.10" && rij.kant === "baten") return delta > 0 ? `${bedrag} meer baten (voordeel)` : `${bedrag} minder baten (nadeel)`;
+  if (rij.code === "0.10") return delta > 0 ? `${bedrag} meer lasten (nadeel)` : `${bedrag} minder lasten (voordeel)`;
+  if (rij.kant === "baten") return delta > 0 ? `${bedrag} meer ontvangen (voordeel)` : `${bedrag} minder ontvangen (nadeel)`;
+  return delta > 0 ? `${bedrag} meer uitgegeven (nadeel)` : `${bedrag} minder uitgegeven (voordeel)`;
+}
+
+function ontbrekendeToelichting(prog) {
+  const rijen = (prog.rijen || []).filter((rij) => rij.toel == null && rij.r2025 != null && rij.gewijzigd != null && Number(rij.r2025) !== Number(rij.gewijzigd));
+  if (!rijen.length) return "";
+  return rijen.map((rij) => `<p class="muted">Bij ${esc(rij.code)} ${esc(rij.naam)}, ${esc(kantLabel(rij.kant, rij.code))}, wijkt het bedrag af van de gewijzigde begroting. De jaarstukken geven daar geen aparte toelichting bij.</p>`).join("");
+}
+
+function standLabel(status, soort) {
+  const motie = { uitgevoerd: "Uitgevoerd", deels: "Deels uitgevoerd", bezig: "Nog bezig", wacht: "Wacht op een reactie", geen: "Geen stand in de bron" };
+  const voornemen = { gedaan: "Gedaan", deels: "Deels gedaan", loopt: "Nog bezig", vertraagd: "Vertraagd of niet gedaan", onduidelijk: "Niet te beoordelen uit de jaarstukken" };
+  if (soort === "motie") return motie[status] || statusLabel(status);
+  if (soort === "voornemen") return voornemen[status] || statusLabel(status);
+  return statusLabel(status);
+}
+
+function toelichtingTekst(tekst) {
+  return esc(String(tekst || "").replace(/\uf0b7/g, "•"));
 }
 
 function paginaLanding(reg) {
@@ -187,6 +238,8 @@ function bindLanding() {
     } else {
       out.innerHTML = `<p class="empty">${esc(input.value.trim())} is nog niet aangesloten. De basislaag kan later worden toegevoegd, zonder de gegevens van Waalre te mengen.</p>`;
     }
+    activeerBegrippen(out);
+    bindLinks();
   };
   form.addEventListener("submit", (event) => { event.preventDefault(); toon(); });
   input.addEventListener("input", toon);
@@ -225,13 +278,13 @@ function paginaStart(w) {
     </section>
     <section class="section">
       <h2>Het BOB-model in Waalre</h2>
-      <p class="lead">De raad van Waalre behandelt onderwerpen in twee of drie stappen: beeldvorming, oordeelsvorming en besluitvorming. Tussen oordeelsvorming en besluitvorming zitten meestal twee weken. Juist dan kunnen raadsleden de inbreng van insprekers nog meenemen.</p>
+      <p class="lead">De raad van Waalre behandelt onderwerpen in twee of drie stappen: beeldvorming, oordeelsvorming en besluitvorming. Die stappen zijn op verschillende avonden. Tussen oordeelsvorming en besluitvorming zitten meestal twee weken. Alle vergaderingen zijn openbaar en worden live uitgezonden via waalre.bestuurlijkeinformatie.nl.</p>
       <div class="bob">
-        <article class="card"><div class="num">1</div><h3>Beeldvorming</h3><p>Alleen grote of gevoelige onderwerpen komen eerst in een raadsinformatiebijeenkomst. Het gaat om feiten en informatie, nog niet om een besluit.</p></article>
-        <article class="card"><div class="num">2</div><h3>Oordeelsvorming</h3><p>Op de bespreekavond stellen fracties vragen. Inwoners kunnen hier inspreken over een voorstel dat op de agenda staat. Aanmelden gaat via de griffie, uiterlijk 24 uur van tevoren.</p></article>
-        <article class="card"><div class="num">3</div><h3>Besluitvorming</h3><p>In de raadsvergadering debatteert de raad zo nodig en stemt hij. Amendementen gaan vóór het voorstel, moties daarna.</p></article>
+        <article class="card"><div class="num">1</div><h3>Beeldvorming</h3><p>Alleen grote, ingewikkelde of voor inwoners bijzonder belangrijke onderwerpen komen eerst in een raadsinformatiebijeenkomst. Een raadslid zit voor. Raadsleden, ambtenaren, deskundigen en het college wisselen feiten uit. Er wordt nog niet besloten. Direct betrokken inwoners kunnen deelnemen. De gemeentepagina over deze stap noemt geen apart inspreekrecht zoals bij oordeelsvorming.</p></article>
+        <article class="card"><div class="num">2</div><h3>Oordeelsvorming</h3><p>Een raadslid zit voor. Fracties stellen vragen aan de wethouder. Inwoners kunnen kort inspreken over een voorstel dat op de agenda staat. Aanmelden gaat vooraf bij de griffie. De site van de raad noemt als termijn uiterlijk 24 uur van tevoren. Daarna zegt de raad of het voorstel klaar is voor een besluit, en of er nog debat nodig is.</p></article>
+        <article class="card"><div class="num">3</div><h3>Besluitvorming</h3><p>In de raadsvergadering debatteert de raad als dat nodig is en neemt hij een besluit. Meestal is dat ongeveer twee weken na de oordeelsvorming. Eerst stemt de raad over amendementen, dan over het voorstel, daarna over moties bij dat voorstel. Een voorstel waar alle fracties het mee eens zijn, kan zonder stemming worden aangenomen.</p></article>
       </div>
-      <p class="note-box">De meeste invloed van inwoners zit vóór de stemming: bij beeldvorming en vooral bij oordeelsvorming. Na het besluit kun je de uitvoering volgen, maar de keuze zelf is dan gemaakt. Bron: <a href="https://www.waalre.nl/bestuur-en-organisatie/hoe-vergadert-de-gemeenteraad.html">Hoe vergadert de gemeenteraad?</a></p>
+      <p class="note-box">Als inwoner kun je een openbare vergadering bijwonen of de uitzending volgen. Inspreken kan bij oordeelsvorming, na aanmelding bij de griffie. Een brief aan de raad kan ook als het onderwerp niet op de agenda staat. Na het besluit kun je de uitvoering volgen, maar de keuze zelf is dan gemaakt. Bron: <a href="https://www.waalre.nl/bestuur-en-organisatie/hoe-vergadert-de-gemeenteraad.html">Hoe vergadert de gemeenteraad?</a></p>
       <div>${sdgBadge("16.7", "Inspreken en openbare behandeling horen bij ontvankelijke en participatieve besluitvorming.")} ${sdgBadge("16.10", "Agenda’s, stukken en besluitenlijsten maken overheidsinformatie toegankelijk.")}</div>
     </section>
     <section class="section" id="wegwijzer">
@@ -307,6 +360,8 @@ function bindStart() {
       const keuze = WEGWIJS[knop.dataset.weg];
       uit.hidden = false;
       uit.innerHTML = `<h3>${esc(keuze.titel)}</h3><p>${esc(keuze.tekst)}</p><p>Griffie: <a href="mailto:griffie@waalre.nl">griffie@waalre.nl</a> · 040-2282500 · <a href="https://waalre.bestuurlijkeinformatie.nl">waalre.bestuurlijkeinformatie.nl</a></p>${keuze.link ? `<p><a href="${keuze.link[0]}">${esc(keuze.link[1])}</a></p>` : ""}`;
+      activeerBegrippen(uit);
+      bindLinks();
     });
   });
 }
@@ -318,6 +373,7 @@ function paginaDossiers(w) {
       <p class="eyebrow">Raadsprogramma 2026–2030</p>
       <h1>Dossiers</h1>
       <p class="lead">Tien uitdagingen uit het raadsprogramma. Per dossier: wat er speelt, wat de raad heeft besloten en wat het kost. Waalre telt ${getal(w.dossiers.inwoners, 0)} inwoners in deze bron.</p>
+      ${vergelijkNoot()}
     </section>
     <section class="section list">
       ${overzicht.map((item) => `
@@ -328,11 +384,18 @@ function paginaDossiers(w) {
     </section>`;
 }
 
+function stemLabel(stem, besluit, fractie) {
+  if (stem !== "verdeeld") return stem;
+  const anders = (besluit?.afwijkers || []).filter((item) => item.fractie === fractie);
+  if (!anders.length) return "verdeeld: niet alle raadsleden van deze fractie stemden hetzelfde";
+  return `verdeeld: ${anders.map((item) => `${item.naam} stemde ${item.stem}`).join("; ")}`;
+}
+
 function stemSamenvatting(besluit, data) {
   if (!besluit) return "";
   return `<div class="votes">${Object.entries(besluit.stem || {}).map(([fractie, stem]) => {
     const info = data.fracties[fractie] || { naam: fractie };
-    return `<div class="vote"><span>${esc(info.naam)}</span><span class="s ${esc(stem)}">${esc(stem)}</span></div>`;
+    return `<div class="vote"><span>${esc(info.naam)}</span><span class="s ${esc(stem)}">${esc(stemLabel(stem, besluit, fractie))}</span></div>`;
   }).join("")}</div>`;
 }
 
@@ -346,9 +409,11 @@ function paginaDossier(w, id) {
       <p class="eyebrow">Dossier</p>
       <h1>${esc(dossier.titel)}</h1>
       <p class="lead">${esc(dossier.vraag)}</p>
-      <p>${esc(dossier.antwoord)}</p>
+      <p>${bronTekst(dossier.antwoord)}</p>
+      ${(dossier.indicatoren || []).length ? vergelijkNoot() : ""}
     </section>
-    <section class="section"><h2>In het kort</h2>${(dossier.kort || []).map((zin) => `<p>${esc(zin)}</p>`).join("")}</section>
+    <section class="section"><h2>In het kort</h2>${(dossier.kort || []).map((zin) => `<p>${bronTekst(zin)}</p>`).join("")}</section>
+    ${(dossier.volgen || []).length ? `<section class="section"><h2>Beloften die worden gevolgd</h2>${dossier.volgen.map((item) => `<article class="card"><h3>${esc(item.belofte)}</h3><p>${bronTekst(item.stand)}</p><p class="muted">${esc(item.meetregel || "")}</p><p>${esc(item.definitief || "")}</p>${(item.bronnen || []).map((bron) => `<p>${externe(bron.u, bron.n)}</p>`).join("")}</article>`).join("")}</section>` : ""}
     <section class="section"><h2>Wat het raadsprogramma belooft</h2>
       ${(dossier.belofte || []).map((citaat) => `<blockquote>${esc(citaat)}</blockquote>`).join("")}
       ${dossier.belofte_bron ? `<p>${externe(dossier.belofte_bron.u, dossier.belofte_bron.n)}</p>` : ""}
@@ -366,29 +431,68 @@ function paginaDossier(w, id) {
         </a>`).join("") || `<p class="empty">Geen besluiten gekoppeld.</p>`}</div>
     </section>
     <section class="section"><h2>Moties</h2>
-      ${(dossier.moties || []).length ? `<div class="list">${dossier.moties.map((motie) => `<a class="item" href="/waalre/besluiten/${esc(motie.besluit || motie.id)}"><span><strong>${esc(motie.titel || motie.id)}</strong><br />${esc(motie.verzoek || "")}</span><span class="pill ${esc(motie.status || "")}">${esc(statusLabel(motie.status))}</span></a>`).join("")}</div>` : `<p class="muted">In dit dossier staan geen moties uit de volger.</p>`}
+      ${(dossier.moties || []).length ? `<div class="list">${dossier.moties.map((motie) => `<a class="item" href="/waalre/besluiten/${esc(motie.besluit || motie.id)}"><span><strong>${esc(motie.titel || motie.id)}</strong><br />${esc(motie.verzoek || "")}</span><span class="pill ${esc(motie.status || "")}">${esc(standLabel(motie.status, "motie"))}</span></a>`).join("")}</div>` : `<p class="muted">In dit dossier staan geen moties uit de volger.</p>`}
     </section>
     <section class="section"><h2>Geld</h2>
-      ${dossier.geld ? `<div class="stats"><div class="stat"><b>${euroDuizend(dossier.geld.gewijzigd)}</b><span>gewijzigd begroot</span></div><div class="stat"><b>${euroDuizend(dossier.geld.r2025)}</b><span>werkelijk 2025</span></div><div class="stat"><b>${euroDuizend(dossier.geld.per_inwoner)}</b><span>per inwoner</span></div></div>` : ""}
+      ${dossier.geld ? `<div class="stats"><div class="stat"><b>${euroDuizend(dossier.geld.gewijzigd)}</b><span>uitgaven, gewijzigd begroot</span></div><div class="stat"><b>${euroDuizend(dossier.geld.r2025)}</b><span>uitgaven, werkelijk 2025</span></div><div class="stat"><b>${euroDuizend(dossier.geld.per_inwoner)}</b><span>werkelijke uitgaven per inwoner, gerekend met ongeveer 17.900 inwoners</span></div></div>
+      <p>${verschilTekst({ kant: "lasten", gewijzigd: dossier.geld.gewijzigd, r2025: dossier.geld.r2025 })} ten opzichte van de gewijzigde begroting.</p>` : ""}
       ${dossier.geld_noot ? `<p>${esc(dossier.geld_noot)}</p>` : ""}
-      <div class="table-wrap"><table><thead><tr><th>Taakveld</th><th>Begroot</th><th>Werkelijk</th></tr></thead><tbody>
-        ${(dossier.geld_rijen || []).map((rij) => `<tr><td>${esc(rij.code)} ${esc(rij.naam)} ${rij.sdg ? sdgBadge(rij.sdg, rij.sdg_waarom || "") : ""}</td><td class="num">${euroDuizend(rij.gewijzigd)}</td><td class="num">${euroDuizend(rij.r2025)}</td></tr>`).join("")}
+      <p class="muted">Alleen uitgaven. Bedragen in euro’s. In de jaarstukken staan ze in duizenden euro’s.</p>
+      <div class="table-wrap"><table class="geld-tabel"><thead><tr><th>Taakveld</th><th>Begroot, uitgaven</th><th>Werkelijk, uitgaven</th><th>Verschil</th></tr></thead><tbody>
+        ${(dossier.geld_rijen || []).map((rij) => `<tr><td>${esc(rij.code)} ${esc(rij.naam)} ${rij.sdg ? sdgBadge(rij.sdg, rij.sdg_waarom || "") : ""}<span class="verschil-mobiel">${esc(verschilTekst(rij))}</span></td><td class="num">${euroDuizend(rij.gewijzigd)}</td><td class="num">${euroDuizend(rij.r2025)}</td><td class="verschil">${esc(verschilTekst(rij))}</td></tr>`).join("")}
       </tbody></table></div>
+      ${(dossier.geld_toel || []).map((toel) => `<details><summary>${esc(toel.kop)} · ${esc(kantLabel(toel.kant))}</summary><p>${toelichtingTekst(toel.tekst)}</p></details>`).join("")}
+      ${(dossier.geld_rijen || []).filter((rij) => rij.toel == null && rij.r2025 != null && rij.gewijzigd != null && Number(rij.r2025) !== Number(rij.gewijzigd)).map((rij) => `<p class="muted">Bij ${esc(rij.code)} ${esc(rij.naam)} wijken de uitgaven af van de gewijzigde begroting. De jaarstukken geven daar geen aparte toelichting bij.</p>`).join("")}
       ${dossier.geld_bron ? `<p>${externe(dossier.geld_bron, "Bron: jaarstukken 2025")}</p>` : ""}
     </section>`;
 }
 
+function streefUitleg(ind) {
+  const oordeel = ind.oordeel || "";
+  if (oordeel === "gehaald") return "De streefwaarde is gehaald.";
+  if (oordeel === "niet gehaald") return "De streefwaarde is niet gehaald.";
+  if (oordeel === "onder streefwaarde") return "Waalre ligt onder die streefwaarde. De jaarstukken zeggen bij dit cijfer niet of een lager getal het doel is.";
+  if (oordeel === "boven streefwaarde") return "Waalre ligt boven die streefwaarde. De jaarstukken zeggen bij dit cijfer niet of een hoger getal het doel is.";
+  if (oordeel === "op streefwaarde") return "Waalre zit op die streefwaarde.";
+  return oordeel ? `Oordeel in de bron: ${oordeel}.` : "";
+}
+
+function indicatorGetal(n, ind) {
+  if (n == null || Number.isNaN(Number(n))) return "—";
+  const waarden = [...Object.values(ind.waalre || {}), ...Object.values(ind.vergelijk || {}), ...Object.values(ind.kleiner || {})];
+  const decimalen = waarden.some((waarde) => waarde != null && !Number.isInteger(Number(waarde)));
+  return new Intl.NumberFormat("nl-NL", { minimumFractionDigits: decimalen ? 1 : 0, maximumFractionDigits: 2 }).format(Number(n));
+}
+
 function indicatorKaart(ind) {
-  const jaren = ["2023", "2024", "2025"];
+  const sport = ind.id === "sporters" || ind.naam === "Niet-wekelijkse sporters";
+  const jaren = sport ? ["2022", "2023", "2024"] : ["2023", "2024", "2025"];
+  const sleutel = (jaar) => (sport ? ({ 2022: "2023", 2023: "", 2024: "2024" })[jaar] : jaar);
+  const laatsteJaar = sport ? "2024" : ind.laatste?.[0];
+  const laatsteWaarde = sport ? ind.waalre?.["2024"] : ind.laatste?.[1];
+  const vergelijkLaatst = laatsteJaar ? ind.vergelijk?.[sport ? "2024" : laatsteJaar] : null;
+  const kleinerLaatst = laatsteJaar ? ind.kleiner?.[sport ? "2024" : laatsteJaar] : null;
+  const eenheid = [ind.omschrijving, ind.eenheid].filter(Boolean).join(" · ");
+  let omrekening = "";
+  if (laatsteWaarde != null && ind.omschrijving === "per 1.000 inwoners") {
+    omrekening = `<p class="muted">Bij ongeveer 17.900 inwoners komt ${indicatorGetal(laatsteWaarde, ind)} per 1.000 in ${esc(laatsteJaar)} neer op ongeveer ${getal(laatsteWaarde * 17.9, 0)}. Dat is een omrekening van de verhouding, geen apart geteld aantal in de jaarstukken.</p>`;
+  } else if (laatsteWaarde != null && ind.omschrijving === "per 10.000 inwoners") {
+    omrekening = `<p class="muted">Bij ongeveer 17.900 inwoners komt ${indicatorGetal(laatsteWaarde, ind)} per 10.000 in ${esc(laatsteJaar)} neer op ongeveer ${getal(laatsteWaarde * 1.79, 0)}. Dat is een omrekening van de verhouding, geen apart geteld aantal in de jaarstukken.</p>`;
+  }
   return `<article class="card">
     <h3>${esc(ind.naam)}</h3>
-    <p class="muted">${esc(ind.omschrijving || "")}${ind.eenheid ? ` (${esc(ind.eenheid)})` : ""}</p>
+    <p class="muted">${esc(eenheid)}</p>
+    ${sport ? `<p class="muted">Dit cijfer komt uit een enquête in 2022 en 2024. In 2023 is niet gemeten.</p>` : ""}
     <div class="table-wrap"><table><thead><tr><th></th>${jaren.map((jaar) => `<th>${jaar}</th>`).join("")}</tr></thead>
     <tbody>
-      <tr><th>Waalre</th>${jaren.map((jaar) => `<td class="num">${getal(ind.waalre?.[jaar])}</td>`).join("")}</tr>
-      <tr><th>Vergelijkbaar</th>${jaren.map((jaar) => `<td class="num">${getal(ind.vergelijk?.[jaar])}</td>`).join("")}</tr>
+      <tr><th>Waalre</th>${jaren.map((jaar) => `<td class="num">${indicatorGetal(ind.waalre?.[sleutel(jaar)], ind)}</td>`).join("")}</tr>
+      <tr><th>Amigo-gemiddelde</th>${jaren.map((jaar) => `<td class="num">${indicatorGetal(ind.vergelijk?.[sleutel(jaar)], ind)}</td>`).join("")}</tr>
+      ${ind.kleiner ? `<tr><th>Gemeenten &lt; 25.000 inwoners</th>${jaren.map((jaar) => `<td class="num">${indicatorGetal(ind.kleiner?.[sleutel(jaar)], ind)}</td>`).join("")}</tr>` : ""}
     </tbody></table></div>
-    ${ind.ambitie ? `<p>Streefwaarde: ${esc(ind.ambitie)}${ind.oordeel ? ` · ${esc(ind.oordeel)}` : ""}</p>` : ""}
+    ${laatsteJaar && laatsteWaarde != null ? `<p>Laatste cijfer in deze tabel: Waalre ${indicatorGetal(laatsteWaarde, ind)} in ${esc(laatsteJaar)}${vergelijkLaatst != null ? `, Amigo-gemiddelde ${indicatorGetal(vergelijkLaatst, ind)}` : ", geen Amigo-gemiddelde in de jaarstukken"}${kleinerLaatst != null ? `, gemeenten met minder dan 25.000 inwoners ${indicatorGetal(kleinerLaatst, ind)}` : ""}${eenheid ? ` (${esc(eenheid)})` : ""}.</p>` : ""}
+    ${!sport && ind.waalre?.["2025"] == null ? `<p class="muted">Voor 2025 staat bij dit cijfer geen waarde in de jaarstukken.</p>` : ""}
+    ${ind.ambitie ? `<p>Streefwaarde van de gemeente: ${esc(ind.ambitie)}${eenheid ? ` (${esc(eenheid)})` : ""}${ind.laatste ? `. Gemeten waarde: ${indicatorGetal(ind.laatste[1], ind)} in ${esc(ind.laatste[0])}` : ""}. ${streefUitleg(ind)}</p>` : `<p>De jaarstukken noemen voor dit cijfer geen streefwaarde.</p>`}
+    ${omrekening}
     ${ind.later ? `<p class="muted">${esc(ind.later)}</p>` : ""}
     ${ind.sdg ? sdgBadge(ind.sdg, `Meetcijfer ${ind.naam} in dit dossier.`) : ""}
   </article>`;
@@ -628,7 +732,7 @@ function paginaGeld(w, filters) {
     <section class="stack">
       <p class="eyebrow">Jaarstukken ${geld.jaar}</p>
       <h1>Geld en doelen</h1>
-      <p class="lead">Per programma en taakveld: wat was begroot, wat is werkelijk uitgegeven of ontvangen, en hoe het college het verschil toelicht. Bedragen komen uit de jaarstukken en staan daar in duizenden euro’s; hieronder in euro’s.</p>
+      <p class="lead">Per programma en taakveld: wat was begroot, wat is werkelijk uitgegeven of ontvangen, en hoe het college het verschil toelicht. Uitgaven heten lasten. Inkomsten heten baten. Meer uitgeven dan begroot is een nadeel. Meer ontvangen dan begroot is een voordeel. Bij mutaties van reserves staan stortingen bij de lasten en de andere mutaties bij de baten, zoals in de jaarstukken. Bedragen komen uit de jaarstukken en staan daar in duizenden euro’s; hieronder in euro’s. De tabel rekent het verschil uit die duizendtallen. Daardoor kan het €1.000 verschillen van het bedrag in de toelichting van het college.</p>
       <p>${externe(geld.bron, geld.bron_naam)}</p>
     </section>
     <section class="section">
@@ -639,10 +743,12 @@ function paginaGeld(w, filters) {
           <summary>${esc(prog.naam)}</summary>
           <div class="bar-row"><span>Begroot ${euroDuizend(prog.lasten.gewijzigd)}</span><div class="bar-track"><span class="bar-begroot" style="width:${(prog.lasten.gewijzigd / max) * 100}%"></span></div></div>
           <div class="bar-row"><span>Werkelijk ${euroDuizend(prog.lasten.r2025)}</span><div class="bar-track"><span class="bar-echt" style="width:${(prog.lasten.r2025 / max) * 100}%"></span></div></div>
-          <div class="table-wrap"><table><thead><tr><th>Taakveld</th><th>Begroot</th><th>Werkelijk</th><th>Verschil</th></tr></thead><tbody>
-            ${prog.rijen.map((rij) => `<tr><td>${esc(rij.code)} ${esc(rij.naam)} <span class="muted">${esc(rij.kant)}</span> ${rij.sdg ? sdgBadge(rij.sdg, rij.sdg_waarom || "") : ""}</td><td class="num">${euroDuizend(rij.gewijzigd)}</td><td class="num">${euroDuizend(rij.r2025)}</td><td class="num">${euroDuizend((rij.r2025 || 0) - (rij.gewijzigd || 0))}</td></tr>`).join("")}
+          <div class="table-wrap"><table class="geld-tabel"><thead><tr><th>Taakveld</th><th>Begroot</th><th>Werkelijk</th><th>Verschil</th></tr></thead><tbody>
+            ${prog.rijen.map((rij) => `<tr><td>${esc(rij.code)} ${esc(rij.naam)} <span class="muted">${esc(kantLabel(rij.kant, rij.code))}</span> ${rij.sdg ? sdgBadge(rij.sdg, rij.sdg_waarom || "") : ""}<span class="verschil-mobiel">${esc(verschilTekst(rij))}</span></td><td class="num">${euroDuizend(rij.gewijzigd)}</td><td class="num">${euroDuizend(rij.r2025)}</td><td class="verschil">${esc(verschilTekst(rij))}</td></tr>`).join("")}
           </tbody></table></div>
-          ${(prog.toel || []).map((toel) => `<details><summary>${esc(toel.kop)}</summary><p>${esc(toel.tekst)}</p></details>`).join("")}
+          ${(prog.toel || []).map((toel) => `<details><summary>${esc(toel.kop)} · ${esc(kantLabel(toel.kant, prog.id === "RES" ? "0.10" : ""))}</summary><p>${toelichtingTekst(toel.tekst)}</p></details>`).join("")}
+          ${ontbrekendeToelichting(prog)}
+          ${!(prog.toel || []).length && !ontbrekendeToelichting(prog) ? `<p class="muted">Bij dit programma staat geen aparte toelichting van het college.</p>` : ""}
         </details>`).join("")}</div>
     </section>
     <section class="section">
@@ -650,17 +756,18 @@ function paginaGeld(w, filters) {
       <p>De jaarstukken bevatten ${w.doelen.themas.reduce((n, t) => n + t.doelen.length, 0)} doelen en ${w.doelen.themas.reduce((n, t) => n + t.acties.length, 0)} voornemens. Bij deels en niet gedaan staat een letterlijk citaat uit de bron.</p>
       <form class="filters" id="doel-filters">
         <label>Programma<select name="prog"><option value="">Alle</option>${programmas.map((p) => `<option ${filters.prog === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select></label>
-        <label>Stand<select name="status"><option value="">Alle</option>${["gedaan", "deels", "loopt", "vertraagd", "onduidelijk"].map((s) => `<option value="${s}" ${filters.status === s ? "selected" : ""}>${statusLabel(s)}</option>`).join("")}</select></label>
+        <label>Stand<select name="status"><option value="">Alle</option>${["gedaan", "deels", "loopt", "vertraagd", "onduidelijk"].map((s) => `<option value="${s}" ${filters.status === s ? "selected" : ""}>${standLabel(s, "voornemen")}</option>`).join("")}</select></label>
       </form>
       ${themas.map((thema) => `<details class="blok"><summary>${esc(thema.thema)} · ${esc(thema.taakveld)} ${thema.sdg ? sdgBadge(thema.sdg, `Taakveld ${thema.taakveld} in de jaarstukken.`) : ""}</summary>
         ${thema.doelen.map((doel) => `<h3>${esc(doel.kop)}</h3><p>${esc(doel.tekst)}</p>`).join("")}
-        ${thema.acties.filter((actie) => !filters.status || actie.status === filters.status).map((actie) => `<article class="check-q"><strong>${esc(actie.kop)}</strong> <span class="pill ${esc(actie.status)}">${esc(statusLabel(actie.status))}</span><p>${esc(actie.tekst || "")}</p>${actie.citaat ? `<blockquote>${esc(actie.citaat)}</blockquote>` : ""}${actie.noot ? `<p class="muted">${esc(actie.noot)}</p>` : ""}</article>`).join("")}
+        ${thema.acties.filter((actie) => !filters.status || actie.status === filters.status).map((actie) => `<article class="check-q"><strong>${esc(actie.kop)}</strong> <span class="pill ${esc(actie.status)}">${esc(standLabel(actie.status, "voornemen"))}</span><p>${esc(actie.tekst || "")}</p>${actie.citaat ? `<blockquote>${esc(actie.citaat)}</blockquote>` : ""}${actie.noot ? `<p class="muted">${esc(actie.noot)}</p>` : ""}</article>`).join("")}
       </details>`).join("")}
     </section>
     <section class="section">
       <h2>BBV-indicatoren</h2>
-      <p>Verplichte indicatoren, vergeleken met vergelijkbare gemeenten. Een streefwaarde staat er alleen als de gemeente die zelf noemt.</p>
-      <div class="grid-2">${Object.values(w.doelen.indicatoren).map((ind) => indicatorKaart(ind)).join("")}</div>
+      <p>Verplichte cijfers uit de jaarstukken 2025. Een streefwaarde staat er alleen als de gemeente die zelf noemt.</p>
+      ${vergelijkNoot()}
+      <div class="grid-2">${Object.entries(w.doelen.indicatoren).map(([id, ind]) => indicatorKaart({ ...ind, id })).join("")}</div>
     </section>`;
 }
 
@@ -687,13 +794,13 @@ function paginaMoties(w, filters) {
     </section>
     <form class="filters section" id="motie-filters">
       <label>Soort<select name="soort"><option value="">Alle</option>${["motie", "toezegging", "aanbeveling"].map((s) => `<option ${filters.soort === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>
-      <label>Stand<select name="status"><option value="">Alle</option>${["uitgevoerd", "deels", "bezig", "wacht", "geen"].map((s) => `<option value="${s}" ${filters.status === s ? "selected" : ""}>${statusLabel(s)}</option>`).join("")}</select></label>
+      <label>Stand<select name="status"><option value="">Alle</option>${["uitgevoerd", "deels", "bezig", "wacht", "geen"].map((s) => `<option value="${s}" ${filters.status === s ? "selected" : ""}>${standLabel(s, "motie")}</option>`).join("")}</select></label>
     </form>
     <div class="list">${lijst.map((motie) => `
       <article class="card">
         <p class="eyebrow">${esc(motie.soort)} · ${datum(motie.date)}</p>
         <h2>${esc(motie.titel)}</h2>
-        <p><span class="pill ${esc(motie.status)}">${esc(statusLabel(motie.status))}</span> ${motie.indieners?.length ? `· ${motie.indieners.map((f) => esc(w.data.fracties[f]?.naam || f)).join(", ")}` : ""}</p>
+        <p><span class="pill ${esc(motie.status)}">${esc(standLabel(motie.status, "motie"))}</span> ${motie.indieners?.length ? `· ${motie.indieners.map((f) => esc(w.data.fracties[f]?.naam || f)).join(", ")}` : ""}</p>
         <p>${esc(motie.verzoek)}</p>
         <p><strong>Termijn.</strong> ${esc(motie.termijn)}</p>
         <p><strong>Stand van zaken.</strong> ${esc(motie.stand)}</p>
@@ -714,8 +821,14 @@ function filtersUitUrl() {
   return Object.fromEntries(new URLSearchParams(location.search).entries());
 }
 
+function activeerBegrippen(root) {
+  verrijkBegrippen(root);
+  bindBegrippen(root);
+}
+
 async function render() {
   sluitSdg();
+  sluitBegrip();
   const app = document.getElementById("app");
   const deel = huidigDeel();
   try {
@@ -723,11 +836,21 @@ async function render() {
     if (!deel.gemeente) {
       app.innerHTML = paginaLanding(reg);
       bindLanding();
+      activeerBegrippen(app);
       bindLinks();
+      return;
+    }
+    if (deel.gemeente === "begrippen" && !deel.pagina) {
+      app.innerHTML = schil({ titel: "Begrippen · Gemeenteraadswijzer", inhoud: paginaBegrippen() });
+      activeerBegrippen(app);
+      bindLinks();
+      bindBegrippenPagina();
+      window.scrollTo(0, 0);
       return;
     }
     if (deel.gemeente !== "waalre") {
       app.innerHTML = schil({ titel: "Gemeente niet gevonden", inhoud: `<h1>Deze gemeente is nog niet aangesloten</h1><p><a href="/">Terug naar de startpagina</a></p>` });
+      activeerBegrippen(app);
       bindLinks();
       return;
     }
@@ -746,6 +869,7 @@ async function render() {
     else if (deel.pagina === "moties") inhoud = paginaMoties(w, filters);
     else inhoud = `<h1>Pagina niet gevonden</h1><p><a href="/waalre">Naar de start van Waalre</a></p>`;
     app.innerHTML = schil({ titel, gemeente, pagina: deel.pagina, inhoud });
+    activeerBegrippen(app);
     bindLinks();
     bindSdg(app);
     if (!deel.pagina) bindStart();
@@ -761,6 +885,8 @@ async function render() {
 
 function bindLinks() {
   document.querySelectorAll("a[href^='/']").forEach((link) => {
+    if (link.dataset.gebonden) return;
+    link.dataset.gebonden = "1";
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -769,7 +895,10 @@ function bindLinks() {
   });
 }
 
+koppelSdgSluiter(sluitSdg);
+koppelBegripSluiter(sluitBegrip);
 initSdg();
+initBegrippen();
 window.addEventListener("popstate", render);
 render();
 

@@ -57,7 +57,7 @@ R_NOOT = {k: "Kanttekening: volgens het college was de kwaliteit van het leerlin
 # Nieuwere cijfers en streefwaarden uit de begroting 2027 (vastgesteld november 2026).
 B27 = {
  "arbeidsparticipatie": "Begroting 2027: 74,4% in 2025; streefwaarde blijft 75,2%.",
- "bijstand": "Begroting 2027: streefwaarde aangescherpt naar 133. Daar zit Waalre met 134,1 in 2025 net boven. De streefwaarde van 164 was ruim: vrijwel gelijk aan het gemiddelde van vergelijkbare gemeenten in 2024 (163,7), en Waalre zat daar al ver onder.",
+ "bijstand": "Begroting 2027: streefwaarde aangescherpt naar 133 per 10.000 inwoners van 18 jaar en ouder. Daar zit Waalre met 134,1 in 2025 net boven. De streefwaarde van 164 lag dicht bij het Amigo-gemiddelde van 2024 (163,7). Waalre had toen 133,4. In 2025 was het Amigo-gemiddelde 133,1.",
  "reintegratie": "Begroting 2027: 113,8 in 2025; nieuwe streefwaarde 113,8.",
  "jeugdhulp": "Begroting 2027: 14,8% in 2024 en 13,1% in 2025; nieuwe streefwaarde 13,6%. Met die nieuwere cijfers is de streefwaarde wel gehaald.",
  "jeugdbescherming": "Begroting 2027: 0,4% in 2025; streefwaarde blijft 0,4%.",

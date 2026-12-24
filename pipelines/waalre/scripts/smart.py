@@ -98,9 +98,9 @@ A = ("ja", "Vastgesteld door de gemeenteraad in de begroting 2025. Dat geldt voo
 # R (realistisch): alleen te beoordelen waar een streefwaarde is; dan op basis van de meetcijfers 2023-2025.
 R_GEEN = ("nb", "Niet te beoordelen: er staat geen streefwaarde of concreet resultaat bij, dus er is niets om de haalbaarheid aan af te meten.")
 R = {
- "27.0": ("ja", "Bijstand blijft ruim onder het maximum van 164 per 10.000 (134 in 2025). Arbeidsparticipatie blijft met 74,4% net onder 75,2%. Beide streefwaarden liggen binnen bereik."),
- "28.0": ("deels", "Het aantal Wmo-cliënten zakte in 2025 tot 590 per 10.000, onder de streefwaarde van 642,5. Maar dat getal zegt niets over het doel zelf (volwaardig deelnemen), dus de haalbaarheid daarvan is niet te beoordelen."),
- "29.0": ("deels", "Jeugdbescherming zit op de streefwaarde (0,4%). Het aandeel jongeren met jeugdhulp stijgt juist (14,6% in 2023, 15,2% in 2024) en komt verder af te staan van 13,4%."),
+ "27.0": ("ja", "Bijstand was 146,2 in 2023, 133,4 in 2024 en 134,1 in 2025 per 10.000 inwoners van 18 jaar en ouder, steeds onder het maximum van 164. Arbeidsparticipatie was 74,5%, 74,2% en 74,4%, steeds onder de streefwaarde van 75,2%."),
+ "28.0": ("deels", "De streefwaarde voor Wmo-cliënten was 642,5 per 10.000 inwoners. In 2025 had Waalre 590. Die streefwaarde zegt niets over het doel zelf: volwaardig deelnemen."),
+ "29.0": ("deels", "Jeugdbescherming was in 2024 0,4%, gelijk aan de streefwaarde van 0,4%. Jeugdhulp was in 2024 15,2%, boven de streefwaarde van maximaal 13,4%. De begroting 2027 noemt voor jeugdhulp 13,1% in 2025, onder de nieuwe streefwaarde van maximaal 13,6%."),
 }
 
 
@@ -183,6 +183,6 @@ GEEN_NORM = {
  "39.0": "jaar van de visie",
 }
 RES = {
- "44.0": ("deels", "Deels gehaald. Niet gehaald: de begroting was voor 2025, 2026 en 2027 níet sluitend (op verzoek van de raad) en de solvabiliteit bleef net onder de streefwaarde van 20%. Wel gehaald: de vrije reserve bleef boven 110% van de risico's en boven € 5 miljoen, en de structurele exploitatieruimte was minimaal 0%. De OZB ging in 2025 met 7,5% extra omhoog, bovenop 3,5% indexering. De [jaarrekening 2025](#b:jr25) sloot met een overschot van € 2,85 miljoen. Het college wijst op onderbesteding en wil onzekere uitgaven voortaan minder vaak ramen."),
+ "44.0": ("deels", "Deels gehaald. Niet gehaald: de begroting was voor 2025, 2026 en 2027 níet sluitend (op verzoek van de raad) en de solvabiliteit was in 2024 19,6%, net onder de eigen norm van minimaal 20%. In de jaarrekening 2025 was de solvabiliteit 21,8%. De jaarstukken noemen 21,8% nog steeds matig: volgens de VNG-tabel in die stukken is meer dan 50% voldoende, 20 tot 50% matig en minder dan 20% onvoldoende. Wel gehaald: de vrije reserve bleef boven 110% van de risico's en boven € 5 miljoen, en de structurele exploitatieruimte was minimaal 0%. De OZB ging in 2025 met 7,5% extra omhoog, bovenop 3,5% indexering. De jaarrekening 2025 sloot met een overschot van € 2,85 miljoen. Het college wijst op onderbesteding en wil onzekere uitgaven voortaan minder vaak ramen."),
  "28.0": ("nb", "Het aantal Wmo-cliënten zegt niets over het doel zelf (volwaardig meedoen), dus of het doel gehaald is, is niet te zeggen. Van de 12 voornemens zijn er 6 gedaan; 2 lopen nog, 1 is niet gedaan en 3 zijn niet te beoordelen."),
 }

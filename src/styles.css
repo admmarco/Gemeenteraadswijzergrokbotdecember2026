@@ -247,7 +247,14 @@ h3 { font-size: 1.2rem; }
   font-size: 0.78rem;
   font-weight: 700;
   background: var(--sunk);
-  white-space: nowrap;
+  white-space: normal;
+}
+.vergelijk-noot { color: var(--muted); font-size: 0.95rem; }
+.verschil { font-size: 0.86rem; }
+.verschil-mobiel { display: none; }
+@media (max-width: 720px) {
+  .geld-tabel .verschil, .geld-tabel th:last-child { display: none; }
+  .verschil-mobiel { display: block; margin-top: 4px; color: var(--muted); font-size: 0.86rem; }
 }
 .pill.aangenomen, .pill.ja, .pill.gedaan, .pill.uitgevoerd { background: var(--voor-soft); color: var(--voor); }
 .pill.verworpen, .pill.nee, .pill.vertraagd { background: var(--tegen-soft); color: var(--tegen); }
@@ -327,6 +334,52 @@ blockquote cite { display: block; font-style: normal; color: var(--muted); font-
 .sdg-pop h3 { font-size: 1.05rem; margin-bottom: 8px; }
 .sdg-pop h4 { margin: 12px 0 4px; font-family: var(--body); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .sdg-pop p { margin: 0; }
+
+.begrip {
+  display: inline;
+  white-space: normal;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, var(--muted));
+}
+.begrip:hover, .begrip[aria-expanded="true"] { text-decoration-color: var(--accent); }
+.begrip-pop {
+  position: fixed;
+  z-index: 61;
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(70vh, 420px);
+  overflow: auto;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+.begrip-pop h3 { font-size: 1.02rem; margin: 0 0 6px; }
+.begrip-pop p { margin: 0; }
+.begrip-meer { margin-top: 10px !important; font-size: 0.9rem; }
+.zoek-begrip { display: grid; gap: 6px; font-weight: 700; max-width: 420px; }
+.zoek-begrip input {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: white;
+  font-weight: 400;
+}
+.begrip-lijst { display: grid; gap: 10px; }
+.begrip-lijst h2 { font-size: 1.15rem; margin-bottom: 4px; }
+.begrip-lijst p { margin: 0; }
 
 .bars { display: grid; gap: 10px; }
 .bar-row { display: grid; gap: 4px; }

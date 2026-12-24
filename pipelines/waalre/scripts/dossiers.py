@@ -23,12 +23,12 @@ DOSSIERS = {
   "titel": "Jeugd",
   "vraag": "Krijgen kinderen en jongeren in Waalre op tijd de hulp die ze nodig hebben?",
   "kort": [
-   "In 2024 kregen meer jongeren in Waalre jeugdhulp dan in vergelijkbare gemeenten. Volgens de nieuwere cijfers in de begroting 2027 daalde het aandeel in 2025 naar 13,1%, iets onder het gemiddelde daar (13,6%).",
-   "De gemeente wilde maximaal 13,4%. Dat is niet gehaald: in 2024 was het 15,2%.",
+   "In 2024 kreeg 15,2% van de jongeren tot 18 jaar in Waalre jeugdhulp. Het gemiddelde van de 5 Amigo-gemeenten was toen 13,4%. De streefwaarde uit de jaarstukken was maximaal 13,4%. Die is in 2024 niet gehaald.",
+   "De jaarstukken 2025 hebben voor jeugdhulp geen cijfer over 2025. De begroting 2027 noemt nieuwere cijfers: 13,1% in Waalre in 2025, tegen een nieuwe streefwaarde van 13,6%. Met die nieuwere cijfers is de streefwaarde wel gehaald. De begroting zegt niet welk Amigo-gemiddelde bij 2025 hoort.",
    "In 2025 liepen de wachtlijsten bij het jeugdteam (CMD Jeugd) op door onderbezetting, waardoor preventie stil kwam te liggen. Volgens het college zijn de wachttijden met maatregelen weer teruggebracht; in het vierde kwartaal verbeterde het.",
    "Aan jeugdhulp is ongeveer €4,8 miljoen uitgegeven, €0,4 miljoen minder dan begroot.",
   ],
-  "probleem": "Het aandeel jongeren met jeugdhulp was in 2024 in Waalre hoger dan in vijf vergelijkbare gemeenten; in 2025 daalde het volgens de begroting 2027. Ook het aantal jongeren dat naar Halt wordt verwezen loopt op.",
+  "probleem": "In 2024 kreeg 15,2% van de jongeren tot 18 jaar in Waalre jeugdhulp, tegen 13,4% gemiddeld bij de 5 Amigo-gemeenten. De streefwaarde was maximaal 13,4%. Volgens de begroting 2027 daalde het aandeel in 2025 naar 13,1%. Het aantal verwijzingen naar Halt steeg van 10 naar 13 per 10.000 jongeren van 12 tot en met 17 jaar tussen 2023 en 2025; het Amigo-gemiddelde steeg van 8,8 naar 11,2.",
   "indicatoren": ["jeugdhulp", "jeugdbescherming", "halt", "absverzuim", "vsv"],
   "belofte": [
    "Kinderen en jongeren die hulp nodig hebben, moeten tijdig passende ondersteuning krijgen. We zetten in op preventie en vroegsignalering, met nauwe samenwerking tussen onderwijs, jongerenwerk, sportverenigingen, zorgprofessionals en ouders.",
@@ -47,7 +47,7 @@ DOSSIERS = {
  },
  "wonen": {
   "titel": "Wonen", "vraag": "Komen er genoeg betaalbare woningen bij in Waalre?", "kort": [],
-  "probleem": "De regio groeit en Waalre moet volgens regionale afspraken meer woningen bouwen, ook betaalbare. In Waalre wordt naar verhouding minder nieuw gebouwd dan in vergelijkbare gemeenten, en woningen en woonlasten zijn duurder.",
+  "probleem": "De regio groeit en Waalre moet volgens regionale afspraken meer woningen bouwen, ook betaalbare. In 2024 kwamen er in Waalre 5,1 nieuwbouwwoningen per 1.000 woningen bij, tegen 7,28 bij de 5 Amigo-gemeenten. In 2025 was de gemiddelde WOZ-waarde €531.000, tegen €518.600 bij die gemeenten. De woonlasten van een eenpersoonshuishouden waren €1.045, tegen €984,60.",
   "indicatoren": ["nieuwbouw", "woz", "woonlasten1"],
   "belofte": [
    "We voeren de regionale taakstelling uit voor het realiseren van meer woonruimte voor onze inwoners en de aanwas vanuit de groeiende regio.",
@@ -64,7 +64,7 @@ DOSSIERS = {
  },
  "ouderen": {
   "titel": "Ouderen en zorg", "vraag": "Kunnen ouderen in Waalre blijven wonen en de zorg krijgen die ze nodig hebben?", "kort": [],
-  "probleem": "Waalre vergrijst sneller dan vergelijkbare gemeenten: er zijn naar verhouding veel ouderen en jongeren ten opzichte van mensen tussen 20 en 64. Zorginstelling Oktober bouwt verpleeghuisplekken af, en veel inwoners zorgen als mantelzorger voor een ander.",
+  "probleem": "In 2025 was de demografische druk in Waalre 88,0%: het aantal inwoners van 0 tot 20 jaar plus 65 jaar en ouder, gedeeld door het aantal van 20 tot 65 jaar. Bij de 5 Amigo-gemeenten was dat 83,5%. Zorginstelling Oktober bouwt verpleeghuisplekken af. In 2024 voelde 17,4% van de mantelzorgers zich overbelast, evenveel als het Amigo-gemiddelde.",
   "indicatoren": ["demodruk", "wmo", "mantelzorg"],
   "belofte": [
    "We stellen alles in het werk om verpleeghuisplekken voor intramurale zorg (voor zowel mensen met geestelijke als lichamelijke klachten in het kader van de Wet langdurige zorg) te behouden in onze gemeente.",
@@ -80,7 +80,7 @@ DOSSIERS = {
  },
  "bestaanszekerheid": {
   "titel": "Werk en inkomen", "vraag": "Kan iedereen in Waalre rondkomen en meedoen?", "kort": [],
-  "probleem": "Waalre heeft minder mensen in de bijstand dan vergelijkbare gemeenten, maar ook minder banen. Ongeveer 3% van de kinderen groeit op in een gezin met een bijstandsuitkering.",
+  "probleem": "In 2024 had Waalre 133,4 bijstandsuitkeringen per 10.000 inwoners van 18 jaar en ouder, tegen 163,7 bij de 5 Amigo-gemeenten. In 2025 was dat 134,1 in Waalre en 133,1 bij die gemeenten: toen lag Waalre iets hoger. In 2024 waren er 560 banen per 1.000 inwoners van 15 tot 75 jaar, tegen 1.049,76 bij de Amigo-gemeenten. In 2024 groeide 3% van de kinderen tot 18 jaar op in een gezin met bijstand, tegen 2,8%.",
   "indicatoren": ["bijstand", "arbeidsparticipatie", "kinderenuitkering", "reintegratie", "banen"],
   "belofte": [
    "We zetten in op het voorkomen van schulden, onder andere door vroegsignalering en het voorkomen van stapeling van schulden.",
@@ -130,7 +130,7 @@ DOSSIERS = {
  },
  "veiligheid": {
   "titel": "Veiligheid", "vraag": "Is Waalre veilig, en voelt het ook zo?", "kort": [],
-  "probleem": "Woninginbraken en geweldsmisdrijven namen in Waalre toe tussen 2023 en 2025. Geweld ligt nog wel onder het niveau van vergelijkbare gemeenten, woninginbraken inmiddels erboven. Winkeldiefstallen en vernielingen daalden.",
+  "probleem": "Diefstallen uit woningen stegen in Waalre van 1,1 per 1.000 inwoners in 2023 naar 2,0 in 2025. Het gemiddelde van de 5 Amigo-gemeenten was in 2025 1,5. Geweldsmisdrijven stegen van 1,4 naar 2,5 per 1.000 inwoners; het Amigo-gemiddelde was in 2025 2,7. Winkeldiefstallen daalden van 2,8 naar 1,4, vernielingen van 4,2 naar 3,1 per 1.000 inwoners.",
   "indicatoren": ["woninginbraak", "geweld", "winkeldiefstal", "vernieling", "halt"],
   "belofte": [
    "Inwoners moeten zich veilig voelen in hun woning, hun wijk en de openbare ruimte. Een veilige leefomgeving voor onze inwoners blijft een belangrijk speerpunt.",
@@ -214,25 +214,25 @@ DOSSIERS = {
 # "In het kort" per dossier: neutrale samenvatting van de cijfers en stukken hierboven (Raadswijzer).
 KORT = {
  "wonen": [
-  "In Waalre worden naar verhouding minder nieuwe woningen gebouwd dan in vergelijkbare gemeenten: 5,1 per 1.000 woningen in 2024, tegen 7,3 gemiddeld.",
-  "Wonen is er duurder: de gemiddelde WOZ-waarde (€531.000) en de woonlasten liggen boven die van vergelijkbare gemeenten.",
+  "In 2024 kwamen er in Waalre 5,1 nieuwbouwwoningen per 1.000 woningen bij. Het gemiddelde van de 5 Amigo-gemeenten was 7,28. Voor 2025 staat in de jaarstukken geen nieuwbouwcijfer.",
+  "In 2025 was de gemiddelde WOZ-waarde in Waalre €531.000, tegen €518.600 bij de 5 Amigo-gemeenten. De woonlasten van een eenpersoonshuishouden waren €1.045 per jaar, tegen €984,60. Dat zijn gemeentelijke lasten, geen huur of hypotheek.",
   "In 2026 besloot de raad over [Ekenrooi-Zuid](#b:ekz), de [Hoevenakkers](#b:hoev), [Waalre-noord fase 3](#b:wn3) en [The Village](#b:village) op de High Tech Campus. Bij The Village zijn vier moties nog afhankelijk van het stedenbouwkundig plan.",
   "Volgens het college is er een achterstand in het huisvesten van statushouders. Over de [motie voor een betere financiële buffer](#b:wn3-m) bij Waalre-noord fase 3 is nog niets teruggemeld.",
  ],
  "ouderen": [
-  "Waalre vergrijst sneller dan vergelijkbare gemeenten: de demografische druk is 88%, tegen 83,5% gemiddeld.",
+  "In 2025 was de demografische druk in Waalre 88,0%, tegen 83,5% bij de 5 Amigo-gemeenten. Dat is het aantal inwoners van 0 tot 20 jaar plus 65 jaar en ouder, gedeeld door het aantal van 20 tot 65 jaar.",
   "De raad wil [verpleeghuisplekken in Waalre behouden](#b:zorg). Zorginstelling Oktober kiest voor het scheiden van wonen en zorg, waardoor plekken kunnen verdwijnen. Het college heeft de onvrede van de raad overgebracht; een oplossing is er nog niet.",
-  "Het aantal mensen met Wmo-ondersteuning daalde in 2025 naar 590 per 10.000 inwoners, onder de streefwaarde van 642,5. De begroting 2027 noemt andere cijfers: 640 in 2025, bij een streefwaarde van 674.",
+  "In de jaarstukken daalde het aantal Wmo-maatwerkarrangementen in 2025 naar 590 per 10.000 inwoners. De streefwaarde was 642,5; het Amigo-gemiddelde was 607,5. De begroting 2027 noemt andere cijfers: 640 in 2025, bij een streefwaarde van 674. De site rekent die twee bronnen niet tot één getal om.",
   "Er is €4,1 miljoen uitgegeven aan Wmo-ondersteuning, iets meer dan begroot, vooral door hogere kosten voor huishoudelijke hulp.",
  ],
  "bestaanszekerheid": [
-  "Waalre heeft minder mensen in de bijstand dan vergelijkbare gemeenten. De streefwaarde (maximaal 164 per 10.000 inwoners) is gehaald: 134 in 2025. In de begroting 2027 is ze aangescherpt naar 133; daar zit Waalre net boven.",
-  "De arbeidsparticipatie bleef met 74,4% onder de streefwaarde van 75,2%.",
-  "Ongeveer 3% van de kinderen groeit op in een gezin met een bijstandsuitkering, iets meer dan bij vergelijkbare gemeenten.",
+  "In 2025 had Waalre 134,1 bijstandsuitkeringen per 10.000 inwoners van 18 jaar en ouder. De streefwaarde in de jaarstukken was maximaal 164; die is gehaald. Het Amigo-gemiddelde was in 2025 133,1, dus iets lager dan Waalre. In 2024 lag Waalre nog lager: 133,4 tegen 163,7. De begroting 2027 scherpt de streefwaarde aan naar 133; met 134,1 zit Waalre daar net boven.",
+  "In 2025 werkte 74,4% van de beroepsbevolking in Waalre. De streefwaarde was 75,2%. Het Amigo-gemiddelde was ook 75,2%. De streefwaarde is niet gehaald.",
+  "In 2024 groeide 3% van de kinderen tot 18 jaar in Waalre op in een gezin met bijstand. Bij de 5 Amigo-gemeenten was dat 2,8%. Voor 2025 staat dit cijfer niet in de jaarstukken.",
   "Er is €6,9 miljoen uitgegeven, €0,3 miljoen meer dan begroot, onder meer door de opvang van Oekraïners. Daar staan volgens het college voldoende inkomsten tegenover.",
  ],
  "klimaat": [
-  "Inwoners gooien minder restafval weg: 85 kg per persoon in 2024, minder dan in vergelijkbare gemeenten.",
+  "In 2024 gooide een inwoner van Waalre gemiddeld 85 kg restafval weg. Bij de 5 Amigo-gemeenten was dat 93 kg. Voor 2025 staat dit cijfer niet in de jaarstukken.",
   "In 2030 wil de gemeente minimaal 60% van het afval recyclen en moet minimaal 75% van de gebouwen energielabel A of B hebben. Hoe ver Waalre daarmee is, staat niet in de jaarrekening.",
   "Over hernieuwbare energie in Waalre staan in de jaarrekening geen cijfers. Het raadsprogramma noemt een ‘zelfvoorzieningsdoelstelling’, maar zonder percentage of jaartal.",
   "De isolatieregeling [Groene Zone Isoleren stopte](https://api1.ibabs.eu/publicdownload.aspx?site=Waalre&id=cce47c4e-ea01-4e8e-9c75-640fa58d082d#page=95) eind 2025 door een faillissement; het college opende een vervangende subsidieregeling.",
@@ -245,13 +245,13 @@ KORT = {
   "Er is €4,9 miljoen uitgegeven aan wegen, verkeer, openbaar vervoer en groen, iets minder dan begroot.",
  ],
  "veiligheid": [
-  "Woninginbraken stegen van 1,1 naar 2,0 per 1.000 inwoners (2023-2025) en liggen nu boven het niveau van vergelijkbare gemeenten.",
-  "Geweldsmisdrijven stegen van 1,4 naar 2,5 per 1.000 inwoners, maar liggen nog onder het gemiddelde van vergelijkbare gemeenten (2,7).",
-  "Winkeldiefstallen en vernielingen daalden. Het aantal jongeren dat naar Halt wordt verwezen steeg.",
-  "Er zijn geen streefwaarden voor veiligheid. Er is €1,75 miljoen uitgegeven, vooral aan de Veiligheidsregio (brandweer en crisisbeheersing).",
+  "Diefstallen uit woningen stegen in Waalre van 1,1 per 1.000 inwoners in 2023 naar 2,0 in 2025. Het gemiddelde van de 5 Amigo-gemeenten was in 2025 1,5 per 1.000 inwoners. Het gemiddelde van gemeenten met minder dan 25.000 inwoners was 1,1. De jaarstukken geven geen absoluut aantal. Bij ongeveer 17.900 inwoners komt 2,0 per 1.000 neer op ongeveer 36 diefstallen; dat is een omrekening, geen apart geteld aantal. Er is geen streefwaarde.",
+  "Geweldsmisdrijven stegen in Waalre van 1,4 per 1.000 inwoners in 2023 naar 2,5 in 2025. Het Amigo-gemiddelde was in 2025 2,7. Waalre lag daar nog onder.",
+  "Winkeldiefstallen daalden van 2,8 naar 1,4 per 1.000 inwoners tussen 2023 en 2025; het Amigo-gemiddelde was in 2025 1,5. Vernielingen daalden van 4,2 naar 3,1; het Amigo-gemiddelde was 3,3. Verwijzingen naar Halt stegen van 10 naar 13 per 10.000 jongeren van 12 tot en met 17 jaar; het Amigo-gemiddelde was in 2025 11,2.",
+  "De jaarstukken noemen voor deze veiligheidscijfers geen streefwaarde. Aan openbare orde, veiligheid, brandweer en crisisbeheersing is in 2025 €1,75 miljoen uitgegeven, vooral aan de Veiligheidsregio.",
  ],
  "ontmoeten": [
-  "Inwoners van Waalre sporten meer dan in vergelijkbare gemeenten: 34% sport niet wekelijks, tegen 39% gemiddeld (2024).",
+  "In 2024 sportte 34,4% van de inwoners van 19 jaar en ouder in Waalre niet wekelijks. Bij de 5 Amigo-gemeenten was dat 39,3%. Dit cijfer komt uit een enquête die eens per vier jaar wordt gehouden. De vorige meting in de jaarstukken is 2022: 39,2% in Waalre en 42,5% bij de Amigo-gemeenten.",
   "Een gezamenlijk sportpark bleek niet haalbaar door ruimtegebrek en geld. Beide sportparken blijven open.",
   "De raad stelde in 2026 een [visie op sport, bewegen en spelen](#b:sport) vast en besloot tot een [pumptrack](#b:pumptrack). De [visie op ontmoeten](#b:ontm) volgt; de raad wil die in 2027 zien.",
   "Er is €4,5 miljoen uitgegeven aan sport, cultuur, bibliotheek, omroep en welzijn, iets minder dan begroot.",
@@ -275,34 +275,34 @@ KORT = {
 # toon: "plus" = gunstig volgens de cijfers, "min" = ongunstig, "leeg" = niet te meten / gemengd
 VOORPAGINA = {
  "jeugd": {"kompas": ("Doel in 2024 niet gehaald, daarna gedaald", "leeg"),
-  "antwoord": "In 2024 kregen meer jongeren jeugdhulp dan elders en haalde de gemeente haar streefwaarde niet. In 2025 daalde het aandeel volgens nieuwere cijfers tot onder de streefwaarde.",
+  "antwoord": "In 2024 kreeg 15,2% van de jongeren tot 18 jaar jeugdhulp. Het gemiddelde van de 5 Amigo-gemeenten was 13,4%. De streefwaarde was maximaal 13,4%; die is in 2024 niet gehaald. De jaarstukken hebben geen cijfer over 2025. De begroting 2027 noemt 13,1% in 2025, onder de nieuwe streefwaarde van maximaal 13,6%. Lager is hier het doel, dus met dat nieuwere cijfer is de streefwaarde wel gehaald.",
   "woorden": ["jeugd", "jongeren", "kinderen", "kind", "jeugdhulp", "jeugdzorg", "school", "scholen", "leerplicht", "verzuim", "halt", "opvoeden", "wachtlijst", "jongerenwerk", "cmd"]},
- "wonen": {"kompas": ("Minder nieuwbouw dan elders", "min"),
-  "antwoord": "Waalre bouwt naar verhouding minder nieuwe woningen dan vergelijkbare gemeenten, terwijl wonen er duurder is.",
+ "wonen": {"kompas": ("Minder nieuwbouw dan de Amigo-gemeenten", "min"),
+  "antwoord": "In 2024 kwamen er 5,1 nieuwbouwwoningen per 1.000 woningen bij, tegen 7,28 bij de 5 Amigo-gemeenten. Voor 2025 staat geen nieuwbouwcijfer in de jaarstukken. In 2025 was de gemiddelde WOZ-waarde €531.000, tegen €518.600 bij die gemeenten.",
   "woorden": ["wonen", "woning", "woningen", "huis", "huizen", "huur", "huurwoning", "sociale huur", "koopwoning", "nieuwbouw", "bouwen", "village", "ekenrooi", "hoevenakkers", "waalre-noord", "woz", "statushouders", "starters"]},
- "ouderen": {"kompas": ("Vergrijst sneller dan elders", "min"),
-  "antwoord": "Waalre vergrijst sneller dan vergelijkbare gemeenten, en verpleeghuisplekken staan onder druk.",
+ "ouderen": {"kompas": ("Hogere demografische druk dan de Amigo-gemeenten", "min"),
+  "antwoord": "In 2025 was de demografische druk 88,0%, tegen 83,5% bij de 5 Amigo-gemeenten. Dat is het aantal inwoners van 0 tot 20 jaar plus 65 jaar en ouder, gedeeld door het aantal van 20 tot 65 jaar. Verpleeghuisplekken staan onder druk: zorginstelling Oktober kiest voor het scheiden van wonen en zorg.",
   "woorden": ["ouderen", "oudere", "senioren", "verpleeghuis", "zorg", "wmo", "huishoudelijke hulp", "mantelzorg", "mantelzorger", "oktober", "dagbesteding", "eenzaamheid", "rolstoel", "thuiszorg"]},
  "bestaanszekerheid": {"kompas": ("Eén doel gehaald, één niet", "leeg"),
-  "antwoord": "Minder mensen in de bijstand dan elders, maar het doel voor werk is niet gehaald.",
+  "antwoord": "In 2024 had Waalre 133,4 bijstandsuitkeringen per 10.000 inwoners van 18 jaar en ouder, tegen 163,7 bij de 5 Amigo-gemeenten. In 2025 was dat 134,1 in Waalre en 133,1 bij die gemeenten. De streefwaarde voor werk was 75,2%; Waalre had 74,4% en haalde die niet.",
   "woorden": ["werk", "baan", "banen", "bijstand", "uitkering", "inkomen", "armoede", "schulden", "minima", "geldzorgen", "re-integratie", "inburgering", "statushouder", "ergon"]},
  "klimaat": {"kompas": ("Doelen voor 2030, stand onbekend", "leeg"),
-  "antwoord": "Er wordt minder restafval weggegooid. Voor recycling en zuinige gebouwen zijn er doelen voor 2030, maar de jaarrekening meldt niet hoe ver Waalre is.",
+  "antwoord": "In 2024 gooide een inwoner gemiddeld 85 kg restafval weg, tegen 93 kg bij de 5 Amigo-gemeenten. Voor 2025 staat dit cijfer niet in de jaarstukken. Voor recycling en zuinige gebouwen zijn er doelen voor 2030, maar de jaarrekening meldt niet hoe ver Waalre is.",
   "woorden": ["klimaat", "energie", "duurzaam", "duurzaamheid", "zonnepanelen", "isolatie", "isoleren", "warmte", "aardgas", "afval", "restafval", "riool", "riolering", "wateroverlast", "hitte", "droogte", "peuken", "zwerfafval", "laadpaal", "laadpalen"]},
  "verkeer": {"kompas": ("Effect nog niet gemeten", "leeg"),
   "antwoord": "Grote wegprojecten zijn afgerond, maar of het verkeer veiliger en rustiger wordt, wordt pas na 2026 gemeten.",
   "woorden": ["verkeer", "weg", "wegen", "fiets", "fietsen", "fietspad", "auto", "parkeren", "bus", "openbaar vervoer", "eindhovenseweg", "n69", "heikantstraat", "groen", "bomen", "straat", "stoep", "verlichting", "wijkaanpak"]},
  "veiligheid": {"kompas": ("Inbraken en geweld stijgen", "min"),
-  "antwoord": "Woninginbraken en geweld zijn gestegen; inbraken liggen nu boven het niveau van vergelijkbare gemeenten.",
+  "antwoord": "Diefstallen uit woningen stegen in Waalre van 1,1 per 1.000 inwoners in 2023 naar 2,0 in 2025. Het Amigo-gemiddelde was in 2025 1,5; gemeenten met minder dan 25.000 inwoners zaten op 1,1. Bij ongeveer 17.900 inwoners is 2,0 per 1.000 ongeveer 36 diefstallen; dat is een omrekening, geen apart geteld aantal. Geweld steeg naar 2,5 per 1.000 inwoners, tegen 2,7 bij de Amigo-gemeenten.",
   "woorden": ["veiligheid", "veilig", "inbraak", "inbraken", "geweld", "criminaliteit", "diefstal", "vernieling", "politie", "boa", "wijkagent", "brandweer", "ondermijning", "overlast"]},
- "ontmoeten": {"kompas": ("Meer sporters dan elders", "plus"),
-  "antwoord": "Inwoners sporten meer dan in vergelijkbare gemeenten; de visie op ontmoetingsplekken komt in 2027.",
+ "ontmoeten": {"kompas": ("Minder niet-wekelijkse sporters dan de Amigo-gemeenten", "plus"),
+  "antwoord": "In 2024 sportte 34,4% van de inwoners vanaf 19 jaar niet wekelijks, tegen 39,3% bij de 5 Amigo-gemeenten. De visie op ontmoeten wil de raad in 2027 zien.",
   "woorden": ["sport", "sporten", "sportpark", "sporthal", "vereniging", "cultuur", "bibliotheek", "ontmoeten", "buurthuis", "gemeenschapshuis", "wijkcentrum", "pumptrack", "spelen", "speeltuin", "muziek", "omroep"]},
  "bestuur": {"kompas": ("Geen meetbaar doel", "leeg"),
   "antwoord": "De raad koos voor een programma van alle partijen; over de kwaliteit van de dienstverlening zijn geen cijfers.",
   "woorden": ["bestuur", "gemeenteraad", "raad", "wethouder", "wethouders", "burgemeester", "college", "verkiezingen", "inspraak", "participatie", "meedoen", "dienstverlening", "loket", "paspoort", "rijbewijs", "rekenkamer", "partijen"]},
  "financien": {"kompas": ("Overschot in 2025", "plus"),
-  "antwoord": "De gemeente gaf meer uit dan begroot, maar door hogere inkomsten sloot 2025 met een overschot van €2,85 miljoen.",
+  "antwoord": "In 2025 gaf de gemeente €53,9 miljoen uit, €2,8 miljoen meer dan begroot. De inkomsten waren nog hoger, waardoor het jaar sloot met een overschot van €2,85 miljoen.",
   "woorden": ["geld", "begroting", "financien", "financiën", "belasting", "ozb", "kosten", "uitgaven", "reserve", "overschot", "tekort", "jaarrekening", "bezuinigen", "bezuiniging"]},
 }
 # "Wat speelt er voor jou?": volgorde van dossiers per groep inwoners

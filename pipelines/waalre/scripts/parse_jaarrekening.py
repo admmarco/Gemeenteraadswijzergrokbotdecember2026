@@ -44,7 +44,12 @@ for h_i, h in enumerate(heads):
         if re.match(r"Toelichting verschillen lasten", s): kant = "lasten"; key = None; continue
         if re.match(r"Toelichting verschillen baten", s): kant = "baten"; key = None; continue
         C = r"\d{1,2}\.\d{1,3}[a-z]?"
-        m = re.match(rf"^((?:{C})(?:\s+t/m\s+{C})?(?:\s+en\s+{C}(?:\s+t/m\s+{C})?)*)\s+(.+?)\s*\((voordeel|nadeel|neutraal)[^)]*\)\s*$", s)
+        m = re.match(rf"^((?:{C})(?:\s+t/m\s+{C})?(?:\s+en\s+{C}(?:\s+t/m\s+{C})?)*)\s+(.+?)\s*\(([^)]*(?:voordeel|nadeel|neutraal)[^)]*)\)\s*$", s, re.I)
+        if not m and kant and re.match(rf"^{C}\s+Grondexploitatie\b", s):
+            code = s.split()[0]
+            entry = {"kop": s, "tekst": []}
+            toel[(kant, code, code)] = entry
+            key = True; cur_entry = entry; continue
         if m and kant:
             entry = {"kop": s, "tekst": []}
             for part in re.split(r"\s+en\s+", m.group(1)):

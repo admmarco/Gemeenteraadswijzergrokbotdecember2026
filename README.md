@@ -4,6 +4,7 @@ Onafhankelijke, Nederlandstalige site die raadsinformatie begrijpelijk maakt voo
 
 - `/` is de landelijke startpagina met gemeentekiezer.
 - `/waalre/...` is de verdieping voor Waalre: uitleg van de raad, dossiers, besluiten en stemgedrag, SMART-C, geld en doelen, moties en toezeggingen.
+- `/begrippen` is de doorzoekbare uitleg van moeilijke woorden. Dezelfde uitleg verschijnt als tooltip bij die woorden op de site.
 
 De site geeft geen scores, rapportcijfers of rangordes van fracties.
 

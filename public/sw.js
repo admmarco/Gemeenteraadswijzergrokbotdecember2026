@@ -1,4 +1,4 @@
-const CACHE = "grw-v1";
+const CACHE = "grw-v2";
 const KERN = ["/", "/manifest.webmanifest", "/logo.svg", "/icons/icon-192.png", "/data/municipalities.json", "/data/sdg_targets.json"];
 
 self.addEventListener("install", (event) => {

@@ -4,6 +4,11 @@ let targets = {};
 let openBadge = null;
 let pinned = false;
 let geopendDoorFocus = false;
+let sluitBegrip = () => {};
+
+export function koppelBegripSluiter(fn) {
+  sluitBegrip = fn;
+}
 
 export function zetTargets(alle, extra = {}) {
   targets = { ...alle, ...extra };
@@ -65,6 +70,7 @@ function toon(badge, pin) {
   const naam = SDG_NAMEN[doel]?.[0] || "";
   const heeftTarget = Boolean(target && String(target).includes("."));
   const waarom = badge.dataset.waarom || "Deze koppeling hoort bij het onderwerp op deze pagina.";
+  sluitBegrip();
   const box = pop();
   box.hidden = false;
   box.innerHTML = `
