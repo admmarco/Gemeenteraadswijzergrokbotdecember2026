@@ -5,8 +5,8 @@ export const BEGRIPPEN = [
   { id: "motie", term: "Motie", vormen: ["moties", "motie"], uitleg: "Een verzoek van de raad aan het college, bijvoorbeeld om iets te onderzoeken of te regelen. Een aangenomen motie is geen wet, maar het college moet er wel op reageren." },
   { id: "amendement", term: "Amendement", vormen: ["amendementen", "amendement"], uitleg: "Een voorstel van raadsleden om een voorstel van het college te wijzigen. De raad stemt eerst over het amendement en daarna over het voorstel." },
   { id: "toezegging", term: "Toezegging", vormen: ["toezeggingen", "toezegging"], uitleg: "Een belofte van het college aan de raad, bijvoorbeeld om iets uit te zoeken of later informatie te sturen." },
-  { id: "griffier", term: "Griffier", vormen: ["griffier"], uitleg: "De griffier is de baas van de griffie. Die helpt de raad en is het aanspreekpunt voor vragen over vergaderen en inspreken." },
-  { id: "griffie", term: "Griffie", vormen: ["griffie"], uitleg: "De griffie helpt de gemeenteraad. Hier meld je je aan als je wilt inspreken, en hier kun je vragen stellen over de raad." },
+  { id: "griffier", term: "Griffier", vormen: ["griffier"], uitleg: "De griffier leidt de griffie en helpt de gemeenteraad, niet het college. In Waalre is dat Wouter Ernes. Hij is bereikbaar via griffie@waalre.nl of 040-2282500, onder meer voor inspreken, brieven aan de raad en een burgeragenderingsinitiatief." },
+  { id: "griffie", term: "Griffie", vormen: ["griffie"], uitleg: "De griffie is het team dat de gemeenteraad ondersteunt. De griffie helpt bij vergaderingen, agenda's en stukken, en inwoners kunnen er terecht met vragen over de raad, inspreken en brieven. De griffie werkt voor de raad, niet voor het college van burgemeester en wethouders. In Waalre: griffie@waalre.nl of 040-2282500." },
   { id: "college-b-w", term: "College van B&W", vormen: ["college van burgemeester en wethouders", "college van b&w"], uitleg: "Het dagelijks bestuur van de gemeente: de burgemeester en de wethouders. Het college voert uit wat de raad besluit." },
   { id: "b-en-w", term: "B&W", vormen: ["b&w"], uitleg: "Afkorting van burgemeester en wethouders. Samen vormen zij het college, het dagelijks bestuur van de gemeente." },
   { id: "college", term: "College", vormen: ["college"], uitleg: "Het college is het dagelijks bestuur: de burgemeester en de wethouders. Zij bereiden plannen voor en voeren besluiten van de raad uit." },
@@ -21,8 +21,8 @@ export const BEGRIPPEN = [
   { id: "raadsprogramma", term: "Raadsprogramma", vormen: ["raadsprogramma"], uitleg: "Het plan van de raad voor de komende vier jaar. Daarin staat welke onderwerpen aandacht krijgen en welke keuzes de raad wil maken." },
   { id: "uitvoeringsprogramma", term: "Uitvoeringsprogramma", vormen: ["uitvoeringsprogramma"], uitleg: "Het plan van het college om het raadsprogramma uit te voeren. Daarin staat wat er wanneer gebeurt." },
   { id: "rib", term: "Raadsinformatiebrief", vormen: ["raadsinformatiebrieven", "raadsinformatiebrief", "rib"], uitleg: "Een brief van het college aan de raad over de stand van zaken. De raad neemt daar meestal geen nieuw besluit over." },
-  { id: "raadsinformatiebijeenkomst", term: "Raadsinformatiebijeenkomst", vormen: ["raadsinformatiebijeenkomsten", "raadsinformatiebijeenkomst"], uitleg: "Een bijeenkomst waarin de raad uitleg krijgt over een groot of gevoelig onderwerp. Er wordt nog niet besloten. Dit is de stap beeldvorming." },
-  { id: "ingekomen", term: "Ingekomen stuk", vormen: ["ingekomen stukken", "ingekomen stuk"], uitleg: "Een brief of mail aan de raad, bijvoorbeeld van een inwoner of organisatie. De raad ziet die stukken op de agenda." },
+  { id: "raadsinformatiebijeenkomst", term: "Raadsinformatiebijeenkomst", vormen: ["raadsinformatiebijeenkomsten", "raadsinformatiebijeenkomst", "raadsinformatieavonden", "raadsinformatieavond"], uitleg: "Een bijeenkomst waarin de raad uitleg krijgt over een groot of gevoelig onderwerp. Er wordt nog niet besloten. Dit is de stap beeldvorming. Als gast kun je hier vragen stellen. Inspreken over een voorstel doe je bij de oordeelsvorming." },
+  { id: "ingekomen", term: "Ingekomen stuk", vormen: ["ingekomen stukken", "ingekomen stuk"], uitleg: "Een brief of mail aan de raad, bijvoorbeeld van een inwoner. In Waalre komt die brief geanonimiseerd op de site van de raad. De raadsleden bepalen daarna wat ermee gebeurt: bespreken, doorsturen naar het college, of voor kennisgeving aannemen." },
   { id: "stemverklaring", term: "Stemverklaring", vormen: ["stemverklaringen", "stemverklaring"], uitleg: "Een korte uitleg van een fractie of raadslid waarom zij voor of tegen stemmen. Op deze site staat die uitleg letterlijk." },
   { id: "afwijker", term: "Afwijker", vormen: ["afwijkers", "afwijker"], uitleg: "Een raadslid dat anders stemt dan de rest van de eigen fractie. De fractie heet dan verdeeld." },
   { id: "hoofdelijk", term: "Hoofdelijke stemming", vormen: ["hoofdelijke stemming", "hoofdelijk"], uitleg: "Een stemming waarbij per fractie, of per raadslid, wordt vastgelegd wie voor en wie tegen is." },
@@ -67,8 +67,9 @@ export const BEGRIPPEN = [
   { id: "verordening", term: "Verordening", vormen: ["verordeningen", "verordening"], uitleg: "Een regel van de gemeente die de raad vaststelt. Inwoners en organisaties moeten zich daaraan houden." },
   { id: "wmo", term: "Wmo", vormen: ["wmo"], uitleg: "De Wet maatschappelijke ondersteuning. Die wet regelt hulp van de gemeente zodat mensen zo lang mogelijk zelfstandig kunnen wonen." },
   { id: "sociaal-domein", term: "Sociaal domein", vormen: ["sociaal domein"], uitleg: "Alles wat de gemeente regelt rond zorg, jeugd, werk en inkomen." },
-  { id: "inspreken", term: "Inspreken", vormen: ["inspreekrecht", "inspreken", "inspreekt"], uitleg: "Als inwoner kort je mening geven in een vergadering. In Waalre kan dat bij een onderwerp dat oordeelsvormend op de agenda staat. Je meldt je vooraf aan bij de griffie." },
-  { id: "besluitenlijst", term: "Besluitenlijst", vormen: ["besluitenlijsten", "besluitenlijst"], uitleg: "Het officiële overzicht van wat de raad in een vergadering heeft besloten, vaak met de uitslag van stemmingen." },
+  { id: "inspreken", term: "Inspreken", vormen: ["inspreekrecht", "inspreken", "inspreekt"], kort: "Inspreken is kort zeggen wat je van een voorstel vindt. In Waalre kan dat alleen bij de oordeelsvorming, over een onderwerp op die agenda. Meld je uiterlijk 24 uur van tevoren bij de griffie, met naam, adres, telefoonnummer en onderwerp. Als richtlijn krijg je maximaal 5 minuten. Inspreken kan niet over bezwaar, benoemingen, klachten of de besluitenlijst.", uitleg: "Inspreken betekent: in de vergadering kort zeggen wat je van een voorstel vindt. In Waalre kan dat alleen tijdens een oordeelsvormende bijeenkomst, over een onderwerp dat dan op de agenda staat. Tijdens de besluitvormende raadsvergadering kun je niet inspreken. Bij een raadsinformatieavond kun je als gast wel vragen stellen. Meld je uiterlijk 24 uur voor de vergadering aan bij de griffier, via griffie@waalre.nl of 040-2282500. Vermeld je naam, adres, telefoonnummer en het onderwerp. Als richtlijn is er 30 minuten spreektijd voor alle insprekers samen, en maximaal 5 minuten per inspreker per onderwerp. De voorzitter kan daarvan afwijken. Je spreekt op een vast moment, in de volgorde van aanmelding. De vergadering is in Het Huis van Waalre, Koningin Julianalaan 19, 5582 JV Waalre, en is ook live te volgen via waalre.bestuurlijkeinformatie.nl. Inspreken kan niet over een besluit waartegen bezwaar of beroep openstaat of openstond, over benoemingen of voordrachten van personen, over gedrag waarover je een klacht kunt of kon indienen, en niet over een besluitenlijst die nog moet worden vastgesteld. Staat je onderwerp niet op de agenda, of schrijf je liever? Stuur een brief of mail aan De gemeenteraad van Waalre. Als inwoner van 16 jaar of ouder kun je met genoeg steun ook een burgeragenderingsinitiatief doen. Overleg daarvoor eerst met de griffier." },
+  { id: "besluitenlijst", term: "Besluitenlijst", vormen: ["besluitenlijsten", "besluitenlijst"], uitleg: "Het officiële overzicht van wat de raad in een vergadering heeft besloten, vaak met de uitslag van stemmingen. De griffier stelt de lijst op. Over een besluitenlijst die nog moet worden vastgesteld, kun je niet inspreken." },
+  { id: "burgeragendering", term: "Burgeragenderingsinitiatief", vormen: ["burgeragenderingsinitiatieven", "burgeragenderingsinitiatief"], uitleg: "Een verzoek van inwoners om een nieuw onderwerp op de agenda van de raad te zetten. In Waalre kan dat als je inwoner bent, minstens 16 jaar, en genoeg steun hebt van andere inwoners. Overleg eerst met de griffier. Dit is iets anders dan inspreken over een onderwerp dat al op de agenda staat." },
   { id: "gemeenschappelijke-regeling", term: "Gemeenschappelijke regeling", vormen: ["gemeenschappelijke regelingen", "gemeenschappelijke regeling"], uitleg: "Een samenwerking van gemeenten, bijvoorbeeld voor de GGD of de veiligheidsregio. De raad van elke gemeente houdt daar invloed op." },
   { id: "streefwaarde", term: "Streefwaarde", vormen: ["streefwaarden", "streefwaarde"], uitleg: "Het getal dat de gemeente zelf wil halen. Zonder zo'n getal is later lastig te zien of een doel gelukt is." },
   { id: "indicator", term: "Indicator", vormen: ["indicatoren", "indicator"], uitleg: "Een meetcijfer, bijvoorbeeld het aandeel jongeren met jeugdhulp. Daarmee kun je zien hoe Waalre ervoor staat, vaak naast een gemiddelde van andere gemeenten." },
@@ -102,6 +103,7 @@ let openKnop = null;
 let vast = false;
 let viaFocus = false;
 let sluitTimer = 0;
+let negeerPopLeave = false;
 let sluitSdg = () => {};
 
 function annuleerSluit() {
@@ -161,12 +163,15 @@ export function verrijkBegrippen(root) {
   const gezien = new Map();
   for (const node of nodes) {
     const blok = node.parentElement?.closest(BLOK) || node.parentElement;
-    const opBegrippenpagina = Boolean(node.parentElement?.closest(".begrippen"));
     const inLink = Boolean(node.parentElement?.closest("a"));
+    const eigenKaart = node.parentElement?.closest(".begrip-lijst article");
+    const eigenKaartId = eigenKaart?.id?.replace(/^begrip-/, "") || "";
+    const eigenPop = node.parentElement?.closest("#begrip-pop")?.dataset.uitlegVan || "";
+    if (node.parentElement?.closest(".begrip-lijst h2, #begrip-pop h3")) continue;
     const al = gezien.get(blok) || new Set();
     const treffers = [];
     for (const treffer of vindTreffers(node.nodeValue)) {
-      if (opBegrippenpagina && treffer.id !== "smart-c") continue;
+      if (treffer.id === eigenKaartId || treffer.id === eigenPop) continue;
       if (treffer.id !== "smart-c" && al.has(treffer.id)) continue;
       al.add(treffer.id);
       treffers.push(treffer);
@@ -239,7 +244,11 @@ function toon(knop, pin) {
   annuleerSluit();
   const box = pop();
   box.hidden = false;
-  box.innerHTML = `<h3 id="begrip-pop-title">${esc(begrip.term)}</h3><p>${esc(begrip.uitleg)}</p><p class="begrip-meer"><a href="/begrippen#${esc(begrip.id)}">Alle begrippen</a></p>`;
+  negeerPopLeave = true;
+  box.dataset.uitlegVan = begrip.id;
+  box.innerHTML = `<h3 id="begrip-pop-title">${esc(begrip.term)}</h3><p>${esc(begrip.kort || begrip.uitleg)}</p><p class="begrip-meer"><a href="/begrippen#${esc(begrip.id)}">Alle begrippen</a></p>`;
+  verrijkBegrippen(box);
+  bindBegrippen(box);
   if (openKnop && openKnop !== knop) {
     openKnop.setAttribute("aria-expanded", "false");
     openKnop.removeAttribute("aria-describedby");
@@ -249,6 +258,7 @@ function toon(knop, pin) {
   knop.setAttribute("aria-expanded", "true");
   knop.setAttribute("aria-describedby", "begrip-pop");
   plaats(knop);
+  requestAnimationFrame(() => { negeerPopLeave = false; });
   const link = box.querySelector("a");
   link?.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -266,6 +276,7 @@ export function sluitBegrip() {
   annuleerSluit();
   box.hidden = true;
   box.innerHTML = "";
+  delete box.dataset.uitlegVan;
   if (openKnop) {
     openKnop.setAttribute("aria-expanded", "false");
     openKnop.removeAttribute("aria-describedby");
@@ -281,7 +292,7 @@ export function bindBegrippen(root = document) {
     knop.dataset.gebonden = "1";
     knop.addEventListener("mouseenter", () => {
       annuleerSluit();
-      if (!vast) toon(knop, false);
+      if (!vast || knop.closest("#begrip-pop")) toon(knop, false);
     });
     knop.addEventListener("mouseleave", () => { if (!vast) planSluit(); });
     knop.addEventListener("focus", () => {
@@ -321,7 +332,8 @@ export function bindBegrippen(root = document) {
 export function initBegrippen() {
   const box = pop();
   box?.addEventListener("mouseenter", annuleerSluit);
-  box?.addEventListener("mouseleave", () => { if (!vast) planSluit(); });
+  box?.addEventListener("mousemove", annuleerSluit);
+  box?.addEventListener("mouseleave", () => { if (!vast && !negeerPopLeave) planSluit(); });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") sluitBegrip();
   });
@@ -330,6 +342,15 @@ export function initBegrippen() {
     if (!box || box.hidden) return;
     if (box.contains(event.target) || event.target.closest?.("[data-begrip]")) return;
     sluitBegrip();
+  });
+  document.addEventListener("mousemove", (event) => {
+    const box = pop();
+    if (!box || box.hidden || vast) return;
+    if (box.contains(event.target) || event.target.closest?.("[data-begrip]")) {
+      annuleerSluit();
+      return;
+    }
+    planSluit();
   });
   window.addEventListener("resize", () => { if (openKnop && !pop().hidden) plaats(openKnop); });
   window.addEventListener("scroll", () => { if (openKnop && !pop().hidden) plaats(openKnop); }, true);
@@ -345,9 +366,9 @@ export function paginaBegrippen() {
       <label class="zoek-begrip">Zoek een begrip
         <input id="begrip-zoek" type="search" placeholder="Bijvoorbeeld motie of taakveld" autocomplete="off" />
       </label>
-      <p class="muted" id="begrip-telling">${items.length} begrippen</p>
+      <p class="muted" id="begrip-telling">${BEGRIPPEN.length} begrippen</p>
       <div class="begrip-lijst" id="begrippen-lijst">
-        ${items.map((item) => `<article class="card" id="begrip-${esc(item.id)}" data-zoek="${esc(`${item.term} ${item.uitleg} ${item.vormen.join(" ")}`.toLowerCase())}"><h2>${esc(item.term)}</h2><p>${esc(item.uitleg)}</p></article>`).join("")}
+        ${items.map((item) => `<article class="card" id="begrip-${esc(item.id)}" data-zoek="${esc(`${item.term} ${item.kort || ""} ${item.uitleg} ${item.vormen.join(" ")}`.toLowerCase())}"><h2>${esc(item.term)}</h2><p>${esc(item.uitleg)}</p></article>`).join("")}
       </div>
     </section>`;
 }

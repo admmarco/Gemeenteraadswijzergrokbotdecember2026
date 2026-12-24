@@ -280,11 +280,21 @@ function paginaStart(w) {
       <h2>Het BOB-model in Waalre</h2>
       <p class="lead">De raad van Waalre behandelt onderwerpen in twee of drie stappen: beeldvorming, oordeelsvorming en besluitvorming. Die stappen zijn op verschillende avonden. Tussen oordeelsvorming en besluitvorming zitten meestal twee weken. Alle vergaderingen zijn openbaar en worden live uitgezonden via waalre.bestuurlijkeinformatie.nl.</p>
       <div class="bob">
-        <article class="card"><div class="num">1</div><h3>Beeldvorming</h3><p>Alleen grote, ingewikkelde of voor inwoners bijzonder belangrijke onderwerpen komen eerst in een raadsinformatiebijeenkomst. Een raadslid zit voor. Raadsleden, ambtenaren, deskundigen en het college wisselen feiten uit. Er wordt nog niet besloten. Direct betrokken inwoners kunnen deelnemen. De gemeentepagina over deze stap noemt geen apart inspreekrecht zoals bij oordeelsvorming.</p></article>
-        <article class="card"><div class="num">2</div><h3>Oordeelsvorming</h3><p>Een raadslid zit voor. Fracties stellen vragen aan de wethouder. Inwoners kunnen kort inspreken over een voorstel dat op de agenda staat. Aanmelden gaat vooraf bij de griffie. De site van de raad noemt als termijn uiterlijk 24 uur van tevoren. Daarna zegt de raad of het voorstel klaar is voor een besluit, en of er nog debat nodig is.</p></article>
+        <article class="card"><div class="num">1</div><h3>Beeldvorming</h3><p>Alleen grote, ingewikkelde of voor inwoners bijzonder belangrijke onderwerpen komen eerst in een raadsinformatiebijeenkomst, ook wel raadsinformatieavond. Een raadslid zit voor. Raadsleden, ambtenaren, deskundigen en het college wisselen feiten uit. Er wordt nog niet besloten. Als gast kun je hier vragen stellen. Inspreken over een voorstel doe je bij de oordeelsvorming.</p></article>
+        <article class="card"><div class="num">2</div><h3>Oordeelsvorming</h3><p>Een raadslid zit voor. Fracties stellen vragen aan de wethouder. Inwoners kunnen inspreken over een onderwerp dat op de agenda van deze bijeenkomst staat. Meld je uiterlijk 24 uur van tevoren aan bij de griffie, met je naam, adres, telefoonnummer en het onderwerp. Als richtlijn krijg je maximaal 5 minuten. Daarna zegt de raad of het voorstel klaar is voor een besluit, en of er nog debat nodig is.</p></article>
         <article class="card"><div class="num">3</div><h3>Besluitvorming</h3><p>In de raadsvergadering debatteert de raad als dat nodig is en neemt hij een besluit. Meestal is dat ongeveer twee weken na de oordeelsvorming. Eerst stemt de raad over amendementen, dan over het voorstel, daarna over moties bij dat voorstel. Een voorstel waar alle fracties het mee eens zijn, kan zonder stemming worden aangenomen.</p></article>
       </div>
-      <p class="note-box">Als inwoner kun je een openbare vergadering bijwonen of de uitzending volgen. Inspreken kan bij oordeelsvorming, na aanmelding bij de griffie. Een brief aan de raad kan ook als het onderwerp niet op de agenda staat. Na het besluit kun je de uitvoering volgen, maar de keuze zelf is dan gemaakt. Bron: <a href="https://www.waalre.nl/bestuur-en-organisatie/hoe-vergadert-de-gemeenteraad.html">Hoe vergadert de gemeenteraad?</a></p>
+      <p class="note-box">Als inwoner kun je een openbare vergadering bijwonen of de uitzending volgen. Inspreken kan alleen bij oordeelsvorming, na aanmelding bij de griffie. Tijdens de besluitvormende raadsvergadering kun je niet inspreken. Een brief aan de raad kan ook als het onderwerp niet op de agenda staat. Na het besluit kun je de uitvoering volgen, maar de keuze zelf is dan gemaakt. Bronnen: <a href="https://www.waalre.nl/bestuur-en-organisatie/hoe-vergadert-de-gemeenteraad.html">Hoe vergadert de gemeenteraad?</a> en <a href="https://www.waalre.nl/bestuur-en-organisatie/meepraten-met-de-raad.html">Meepraten met de raad</a>.</p>
+      <article class="card" id="inspreken">
+        <h3>Inspreken en andere manieren om mee te praten</h3>
+        <p>Inspreken kan alleen tijdens een oordeelsvormende bijeenkomst, over een onderwerp dat op de agenda van die bijeenkomst staat. Meld je uiterlijk 24 uur voor aanvang aan bij de griffie, via <a href="mailto:griffie@waalre.nl">griffie@waalre.nl</a> of 040-2282500. Griffier is Wouter Ernes. Vermeld je naam, adres, telefoonnummer en het agendapunt of onderwerp.</p>
+        <p>Als richtlijn is er 30 minuten spreektijd voor alle insprekers samen, met maximaal 5 minuten per inspreker per onderwerp. De voorzitter kan daarvan afwijken als de voortgang of de orde van de vergadering dat vraagt. Je spreekt op een vast moment, in de volgorde van aanmelding. De voorzitter kan die volgorde wijzigen als de orde van de vergadering dat vraagt.</p>
+        <p>De vergadering is in Het Huis van Waalre, Koningin Julianalaan 19, 5582 JV Waalre. Alle vergaderingen zijn openbaar en live te volgen via <a href="https://waalre.bestuurlijkeinformatie.nl">waalre.bestuurlijkeinformatie.nl</a>.</p>
+        <p>Inspreken kan niet over een besluit waartegen bezwaar of beroep openstaat of heeft opengestaan, over benoemingen, keuzen, voordrachten of aanbevelingen van personen, over gedrag waarover een klacht kan of kon worden ingediend, en niet over een besluitenlijst die nog moet worden vastgesteld.</p>
+        <p>Staat je onderwerp niet op de agenda, of schrijf je liever? Mail naar <a href="mailto:griffie@waalre.nl">griffie@waalre.nl</a> of stuur een brief naar Gemeenteraad Waalre, Postbus 10.000, 5580 GA Waalre. Richt de brief aan De gemeenteraad van Waalre. De brief komt geanonimiseerd bij de ingekomen stukken. De raad beslist daarna of de brief wordt besproken, naar het college gaat, of voor kennisgeving wordt aangenomen.</p>
+        <p>Als inwoner van Waalre, vanaf 16 jaar, kun je met genoeg steun van andere inwoners een burgeragenderingsinitiatief doen om een nieuw onderwerp op de agenda te krijgen. Overleg eerst met de griffier. Je kunt ook rechtstreeks contact opnemen met een raadslid of fractie via <a href="https://waalre.bestuurlijkeinformatie.nl">waalre.bestuurlijkeinformatie.nl</a>.</p>
+        <p class="muted">Bronnen: <a href="https://zoek.officielebekendmakingen.nl/gmb-2026-53731.html">Reglement van orde 2026, artikel 21</a>, <a href="https://www.waalre.nl/bestuur-en-organisatie/meepraten-met-de-raad.html">Meepraten met de raad</a>, <a href="https://www.waalre.nl/bestuur-en-organisatie/contact-met-de-gemeenteraad.html">Contact met de gemeenteraad</a> en <a href="https://www.waalre.nl/bestuur-en-organisatie/burgeragenderingsinitiatief.html">Burgeragenderingsinitiatief</a>.</p>
+      </article>
       <div>${sdgBadge("16.7", "Inspreken en openbare behandeling horen bij ontvankelijke en participatieve besluitvorming.")} ${sdgBadge("16.10", "Agenda’s, stukken en besluitenlijsten maken overheidsinformatie toegankelijk.")}</div>
     </section>
     <section class="section" id="wegwijzer">
@@ -324,11 +334,12 @@ function paginaStart(w) {
 const WEGWIJS = {
   inspreken: {
     titel: "Inspreken bij de oordeelsvorming",
-    tekst: "Inspreken kan alleen bij een onderwerp dat oordeelsvormend op de agenda staat. Meld je uiterlijk 24 uur van tevoren bij de griffie. Het moment is de oordeelsvormende bijeenkomst, vóór de raadsvergadering.",
+    tekst: "Inspreken kan alleen tijdens een oordeelsvormende bijeenkomst, over een onderwerp dat dan op de agenda staat. Meld je uiterlijk 24 uur van tevoren bij de griffie, via griffie@waalre.nl of 040-2282500. Vermeld je naam, adres, telefoonnummer en het onderwerp. Als richtlijn krijg je maximaal 5 minuten. De vergadering is in Het Huis van Waalre en ook live te volgen. De volledige regels, ook waarover je niet kunt inspreken, staan hierboven bij Inspreken en andere manieren om mee te praten.",
+    link: ["/waalre#inspreken", "Naar de uitleg over inspreken"],
   },
   brief: {
     titel: "Een brief of ingekomen stuk",
-    tekst: "Je kunt de raad schriftelijk bereiken. Ingekomen stukken komen op de agenda. De griffie kan uitleggen hoe je een brief aanlevert. Dit kan ook als het onderwerp nog niet op de agenda staat.",
+    tekst: "Je kunt de raad altijd een brief of mail sturen, ook als het onderwerp niet op de agenda staat. Mail naar griffie@waalre.nl of schrijf naar Gemeenteraad Waalre, Postbus 10.000, 5580 GA Waalre. Richt de brief aan De gemeenteraad van Waalre. De brief komt geanonimiseerd bij de ingekomen stukken. De raad beslist daarna wat ermee gebeurt.",
   },
   volgen: {
     titel: "Besluiten teruglezen",
@@ -877,7 +888,8 @@ async function render() {
     if (deel.pagina === "smart") bindSmart(filters);
     if (deel.pagina === "geld") bindGeld();
     if (deel.pagina === "moties") bindMoties();
-    window.scrollTo(0, 0);
+    if (location.hash === "#inspreken") document.getElementById("inspreken")?.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
   } catch (error) {
     app.innerHTML = `<main class="wrap"><h1>De gegevens konden niet worden geladen</h1><p>${esc(error.message)}</p></main>`;
   }
