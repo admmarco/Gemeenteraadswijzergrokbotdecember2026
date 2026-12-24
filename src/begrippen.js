@@ -55,7 +55,7 @@ export const BEGRIPPEN = [
   { id: "dpia", term: "DPIA", vormen: ["dpia's", "dpia’s", "dpia"], uitleg: "Een onderzoek naar privacyrisico's voordat de gemeente persoonsgegevens gaat gebruiken. De afkorting komt uit het Engels: data protection impact assessment." },
   { id: "bio", term: "BIO", vormen: ["bio"], uitleg: "De Baseline Informatiebeveiliging Overheid. Dat is de landelijke norm voor hoe een gemeente haar computers en gegevens moet beveiligen." },
   { id: "wpg", term: "Wpg", vormen: ["wpg"], uitleg: "De Wet politiegegevens. Die wet regelt hoe gegevens van de politie en van boa's mogen worden gebruikt en bewaard." },
-  { id: "smart-c", term: "SMART-C", vormen: ["smart-c"], uitleg: "Een toets of een doel duidelijk genoeg is: specifiek, meetbaar, acceptabel, realistisch en tijdgebonden. De C staat voor consistentie: kloppen de teksten in verschillende stukken met elkaar?" },
+  { id: "smart-c", term: "SMART-C", vormen: ["smart-c"], uitleg: "SMART-C toetst of een doel specifiek, meetbaar, acceptabel, realistisch en tijdgebonden is, volgens de maatstaf van de Rekenkamer Rotterdam. De C staat voor consistentie: komt hetzelfde doel uit de jaarstukken ongewijzigd terug in de begroting van het volgende jaar?" },
   { id: "smart", term: "SMART", vormen: ["smart"], uitleg: "Een doel is SMART als het specifiek, meetbaar, acceptabel, realistisch en tijdgebonden is. Dan kun je later nagaan of het gelukt is." },
   { id: "consistentie", term: "Consistentie", vormen: ["consistentie", "consistent"], uitleg: "De vraag of hetzelfde doel in verschillende stukken hetzelfde betekent. Hier gaat het om de jaarstukken 2025 en de begroting 2027." },
   { id: "sdg", term: "SDG", vormen: ["sdg's", "sdg’s", "sdgs", "sdg"], uitleg: "Een van de 17 duurzame ontwikkelingsdoelen van de Verenigde Naties, zoals goede gezondheid of sterke publieke diensten." },
@@ -96,7 +96,7 @@ const VORMEN = BEGRIPPEN.filter((item) => !item.stil).flatMap((item) => item.vor
   .sort((a, b) => b.vorm.length - a.vorm.length);
 const BLOK = "article, details, section, .answer, footer";
 
-const SKIP = "a, button, select, option, textarea, input, label, nav, .sdg, .begrip, .begrippen, script, style";
+const SKIP = "button, select, option, textarea, input, label, .sdg, .begrip, .begrip-info, script, style";
 
 let openKnop = null;
 let vast = false;
@@ -161,10 +161,13 @@ export function verrijkBegrippen(root) {
   const gezien = new Map();
   for (const node of nodes) {
     const blok = node.parentElement?.closest(BLOK) || node.parentElement;
+    const opBegrippenpagina = Boolean(node.parentElement?.closest(".begrippen"));
+    const inLink = Boolean(node.parentElement?.closest("a"));
     const al = gezien.get(blok) || new Set();
     const treffers = [];
     for (const treffer of vindTreffers(node.nodeValue)) {
-      if (al.has(treffer.id)) continue;
+      if (opBegrippenpagina && treffer.id !== "smart-c") continue;
+      if (treffer.id !== "smart-c" && al.has(treffer.id)) continue;
       al.add(treffer.id);
       treffers.push(treffer);
     }
@@ -174,14 +177,34 @@ export function verrijkBegrippen(root) {
     let cursor = 0;
     for (const treffer of treffers) {
       if (treffer.index > cursor) frag.append(node.nodeValue.slice(cursor, treffer.index));
-      const knop = document.createElement("button");
-      knop.type = "button";
-      knop.className = "begrip";
-      knop.dataset.begrip = treffer.id;
-      knop.setAttribute("aria-haspopup", "dialog");
-      knop.setAttribute("aria-expanded", "false");
-      knop.textContent = node.nodeValue.slice(treffer.index, treffer.eind);
-      frag.append(knop);
+      const tekst = node.nodeValue.slice(treffer.index, treffer.eind);
+      if (inLink) {
+        const term = document.createElement("span");
+        term.className = "begrip begrip-in-link";
+        term.dataset.begrip = treffer.id;
+        term.tabIndex = 0;
+        term.setAttribute("aria-haspopup", "dialog");
+        term.setAttribute("aria-expanded", "false");
+        term.textContent = tekst;
+        const info = document.createElement("span");
+        info.className = "begrip-info";
+        info.dataset.begrip = treffer.id;
+        info.tabIndex = 0;
+        info.setAttribute("role", "button");
+        info.setAttribute("aria-label", `Uitleg: ${OP_ID[treffer.id].term}`);
+        info.setAttribute("aria-haspopup", "dialog");
+        info.setAttribute("aria-expanded", "false");
+        frag.append(term, info);
+      } else {
+        const knop = document.createElement("button");
+        knop.type = "button";
+        knop.className = "begrip";
+        knop.dataset.begrip = treffer.id;
+        knop.setAttribute("aria-haspopup", "dialog");
+        knop.setAttribute("aria-expanded", "false");
+        knop.textContent = tekst;
+        frag.append(knop);
+      }
       cursor = treffer.eind;
     }
     if (cursor < node.nodeValue.length) frag.append(node.nodeValue.slice(cursor));
@@ -266,12 +289,32 @@ export function bindBegrippen(root = document) {
       toon(knop, true);
     });
     knop.addEventListener("click", (event) => {
+      const inLink = Boolean(knop.closest("a"));
+      const info = knop.classList.contains("begrip-info");
+      if (inLink && !info) return;
       event.preventDefault();
       event.stopPropagation();
       if (openKnop === knop && vast && !viaFocus) sluitBegrip();
       else toon(knop, true);
       viaFocus = false;
     });
+    if (knop.classList.contains("begrip-info")) {
+      knop.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        event.stopPropagation();
+        toon(knop, true);
+      });
+    }
+    if (knop.classList.contains("begrip-in-link")) {
+      knop.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        const link = knop.closest("a");
+        if (!link) return;
+        event.preventDefault();
+        link.click();
+      });
+    }
   });
 }
 
