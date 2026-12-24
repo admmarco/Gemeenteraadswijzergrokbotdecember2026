@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.pyc
+__pycache__/
+pipelines/waalre/raw/
+pipelines/waalre/txt/
+pipelines/waalre/meetings.json
+pipelines/waalre/meetings_oud.json
+pipelines/waalre/ingekomen.json

@@ -1,0 +1,52 @@
+name: Raadsinformatie ophalen
+
+# Haalt wekelijks nieuwe vergaderingen, besluitenlijsten en ingekomen stukken op
+# van waalre.nl en iBabs, draait de controle en zet het resultaat in de repository.
+# Dit draait op de servers van GitHub, zodat er geen netwerkinstelling bij Claude nodig is.
+# Het verwerken van nieuwe besluitenlijsten (UPDATE.md, stap 2) gebeurt daarna door Claude.
+
+on:
+  schedule:
+    - cron: "17 5 * * 2"   # dinsdag 06:17 (winter) / 07:17 (zomer) Nederlandse tijd
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ophalen
+  cancel-in-progress: false
+
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: pdftotext installeren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Ophalen
+        run: python3 -I scripts/fetch.py .
+      - name: Vergaderingen verwerken
+        run: python3 -I scripts/parse_meetings.py .
+      - name: Controle
+        run: python3 -I scripts/check.py . || true
+      - name: Verslag
+        if: always()
+        run: |
+          echo "## Ophalen" >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; cat fetch_report.json 2>/dev/null; echo '```'; echo; cat controle.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Opslaan in de repository
+        run: |
+          git config user.name "raadswijzer-ophalen"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Niets nieuws."
+          else
+            git commit -m "Raadsinformatie opgehaald $(date +%Y-%m-%d)"
+            git push
+          fi

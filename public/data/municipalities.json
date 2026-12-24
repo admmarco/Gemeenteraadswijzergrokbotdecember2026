@@ -1,0 +1,37 @@
+{
+  "naam": "Gemeenteraadswijzer",
+  "bijgewerkt": "2026-12-05",
+  "lagen": {
+    "basis": {
+      "id": "basis",
+      "naam": "Automatische basislaag",
+      "uitleg": "Vergaderingen, documenten, BBV-geld per taakveld en een eerste koppeling met de SDG's. Deze laag kan voor elke Nederlandse gemeente uit openbare raadsinformatie worden opgebouwd."
+    },
+    "verdieping": {
+      "id": "verdieping",
+      "naam": "Verdiepingslaag",
+      "uitleg": "Werkelijk stemgedrag met letterlijke stemverklaringen, de SMART-C-toets, de moties-volger en dossiers. Deze laag vraagt per gemeente nader bronnenwerk."
+    }
+  },
+  "gemeenten": [
+    {
+      "slug": "waalre",
+      "naam": "Waalre",
+      "provincie": "Noord-Brabant",
+      "status": "actief",
+      "periode": "2026-2030",
+      "inwoners": 17900,
+      "zetels": 17,
+      "lagen": {
+        "basis": true,
+        "verdieping": true
+      },
+      "samenvatting": "Eerste volledige gemeente: besluiten, stemgedrag, dossiers, geld, doelen, moties en de SMART-C-toets.",
+      "griffie": {
+        "email": "griffie@waalre.nl",
+        "telefoon": "040-2282500",
+        "informatie": "https://waalre.bestuurlijkeinformatie.nl"
+      }
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+ "run": "2026-12-22T12:44:52",
+ "vergaderingen": [
+  "fdec09b2-be52-4e4f-b072-37e86343998c",
+  "c9303c7f-b148-44eb-a53d-f349ca11b61b",
+  "7413682d-f90c-4c5d-a984-d2b4851b6436",
+  "b0c9b399-d926-443f-9fa2-f2a17ddb2801",
+  "c2ba291d-5a06-40e4-b679-ddc54de2ea3d",
+  "5e118ac9-9c13-41e9-b367-8f9700c17f4e",
+  "fe4b600b-34e4-4f57-9427-5c297c5dd53f",
+  "a84c62ec-bdd7-4339-8d45-203448ff37d7"
+ ],
+ "documenten": [
+  {
+   "id": "b7a9997b-9b3c-45b5-ae25-a4341649a47f",
+   "name": "2026-11-05-Besluitenlijst-besluitvormende-raadsvergadering"
+  },
+  {
+   "id": "50930a2c-50fd-4eca-ad1e-2977b8f0e730",
+   "name": "2026-48-SKH-Bijlage-ter-informatie-1-Hoofdstuk-10-werkgroep-beeldvorming-sociaal-domein"
+  },
+  {
+   "id": "9b57c21b-bb06-4eaf-9fe7-5f1f16b09cb8",
+   "name": "2026-48-SKH-Raadsbesluit-tot-instellen-werkgroep-beeldvorming-sociaal-domein-geamendeerd"
+  },
+  {
+   "id": "2f7ada57-90ad-4c8b-bf4a-5fb86cd9b3aa",
+   "name": "2026-49-MvM-Raadsbesluit-Realisatie-pumptrack-in-Waalre"
+  },
+  {
+   "id": "a6bb4466-f25d-4043-89e3-cb20b19b6424",
+   "name": "2026-49-MvM-Raadsbesluit-Realisatie-pumptrack-in-Waalre"
+  },
+  {
+   "id": "e5cc79b7-da70-4866-abbd-51f9a5bd8327",
+   "name": "2026-50-KS-Bijlage-1-Verzoek-notaris-aan-de-gemeenteraad-voor-wijziging-statuten-van-stichting-Kabel-Exploitatie-Waalre (Geanonimiseerd)"
+  },
+  {
+   "id": "d1c5ac24-2efc-4129-85ec-8f01f8202ee5",
+   "name": "2026-50-KS-Bijlage-2a-Concept-akte-van-statutenwijziging-2026 (Geanonimiseerd)"
+  },
+  {
+   "id": "6e1d73dc-aeb0-4e89-830a-0c5a707d2c70",
+   "name": "2026-50-KS-Bijlage-3-Statuten-stichting-Kabel-Exploitatie-Waalre-2007 (Geanonimiseerd)"
+  },
+  {
+   "id": "41a9828c-6cae-4fe8-8904-b0a4d9d35519",
+   "name": "2026-50-KS-Bijlage-4-Juridisch-advies-statutenwijziging-WeConnect-2026 (Geanonimiseerd)"
+  },
+  {
+   "id": "69547e10-b51a-4e68-85d7-5e05ff1a1c29",
+   "name": "2026-50-KS-Bijlage-5-Publieksversie-Juridisch-advies-statutenwijziging-WeConnect-2026"
+  },
+  {
+   "id": "4bdf8cbe-8066-40f3-85da-5fe14e7d7fb3",
+   "name": "2026-50-KS-Raadsbesluit-Wijziging-statuten-WeConnect-2026"
+  },
+  {
+   "id": "901043de-c50c-4052-9cd8-6abaead22c68",
+   "name": "2026-50-KS-Raadsvoorstel-Wijziging-statuten-WeConnect-2026"
+  },
+  {
+   "id": "88b38d7e-bd54-4905-aacc-ed1bc171233d",
+   "name": "2026-51-BD-Bijlage-1-Startnotitie-The-Village"
+  },
+  {
+   "id": "f230b8fd-64a9-4a02-9ea6-a6a2e846019c",
+   "name": "2026-51-BD-Bijlage-1-Startnotitie-The-Village-geamendeerd"
+  },
+  {
+   "id": "adae329e-8ec4-458c-83a4-c777c30ab98f",
+   "name": "2026-51-BD-Raadsbesluit-The-Village"
+  },
+  {
+   "id": "9c6a6ef9-35ff-4b3c-9cd1-3b005914e5a4",
+   "name": "2026-51-reactieformulier-oordeelsvormende-bijeenkomst-The-Village"
+  },
+  {
+   "id": "6dfe7a18-6889-4d9b-85b1-b553c684941b",
+   "name": "2026-54-MvM-Bijlage-1-Visie-Sporten-Bewegen-en-Spelen-2026-2036"
+  },
+  {
+   "id": "e7d2cd5c-a578-42d4-9c69-1398e19b130c",
+   "name": "2026-54-MvM-Bijlage-2-Oplegger-visie-Sporten-Bewegen-en-Spelen-2026-2036."
+  },
+  {
+   "id": "45361266-e907-43ed-8fc7-68cba9ca12a5",
+   "name": "2026-54-MvM-Raadsbesluit-Visie-Sporten-Bewegen-en-Spelen-2026-2036"
+  },
+  {
+   "id": "cb72d6d8-a6a6-4ed2-9ab6-a2666b735320",
+   "name": "2026-54-MvM-Raadsbesluit-Visie-Sporten-Bewegen-en-Spelen-2026-2036"
+  },
+  {
+   "id": "83991ed8-9195-4952-9a9d-8751d8a950ee",
+   "name": "2026-54-MvM-Raadsvoorstel-Visie-Sporten-Bewegen-en-Spelen-2026-2036"
+  },
+  {
+   "id": "9928ce5d-f251-43e4-b7b9-b6351f8b58b0",
+   "name": "2026-55-EM-Bijlage-1-Aanbiedingsbrief-oprichten-Knooppunt-Coordinatie-Regio's-Rijk-(KCR2)"
+  },
+  {
+   "id": "abf60a97-b418-4854-8131-304dba986183",
+   "name": "2026-55-EM-Bijlage-2-Ontwerpbesluit-oprichting-stichting-Knooppunt-Coordinatie-Regio's-Rijk-(KCR2)"
+  },
+  {
+   "id": "acd3591b-f97c-43df-9b27-3819a01d90e2",
+   "name": "2026-55-EM-Bijlage-3-Brief-geen-wensen-en-bedenkingen-oprichting-stichting-Knooppunt-Coordinatie-Regio's-Rijk-(KCR2)"
+  },
+  {
+   "id": "eb60cdd1-2d9f-4237-b4a0-6ba3e56abc08",
+   "name": "2026-55-EM-Bijlage-3-Conceptbrief-geen-wensen-en-bedenkingen-oprichting-stichting-Knooppunt-Coordinatie-Regio's-Rijk-(KCR2)"
+  },
+  {
+   "id": "8c1a6ef3-a457-4c0e-bbe7-82b001d5d0f7",
+   "name": "2026-55-EM-Raadsbesluit-wensen-en-bedenkingen-deelname-aan-de-stichting-Knooppunt-Coordinatie-Regio's-Rijk-(KCR2)"
+  },
+  {
+   "id": "4d2fee84-c1d4-4ffe-94be-7eb9a8656757",
+   "name": "2026-55-EM-Raadsbesluit-wensen-en-bedenkingen-deelname-aan-de-stichting-Knooppunt-Coordinatie-Regio's-Rijk-(KCR2)"
+  },
+  {
+   "id": "05e0c01a-0dc4-4354-bf26-3939ea73bb72",
+   "name": "2026-55-EM-Raadsvoorstel-wensen-en-bedenkingen-deelname-aan-de-stichting-Knooppunt-Coordinatie-Regio's-Rijk-(KCR2)"
+  },
+  {
+   "id": "162f36a5-0c9c-431c-ac19-2d76f9c53ebf",
+   "name": "2026-56-MvM-Raadsbesluit-Visie-op-Ontmoeten-in-Waalre"
+  },
+  {
+   "id": "bd1f8554-ad4f-4d28-b7b2-6999cbe6a306",
+   "name": "2026-56-MvM-Raadsbesluit-Visie-op-Ontmoeten-in-Waalre-geamendeerd"
+  },
+  {
+   "id": "dd7886aa-0e8c-403d-8c05-0f520fc97a5a",
+   "name": "2026-56-MvM-Raadsvoorstel-Vaststellen-startnotitie-Visie-op-Ontmoeten-in-Waalre"
+  },
+  {
+   "id": "57d31909-6c43-4015-8c51-def3ecb8476d",
+   "name": "2026-56-MvM-Startnotitie-Visie-op-Ontmoeten-in-Waalre"
+  },
+  {
+   "id": "96a98b17-a928-404b-862c-c0fbf3b812b1",
+   "name": "2026-56-MvM-Startnotitie-Visie-op-Ontmoeten-in-Waalre-geamendeerd"
+  },
+  {
+   "id": "ee1268f0-5d18-4e8d-826e-c68f3893f291",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-1-omgevingsplan-wijziging-Bebouwde-kom-Bureau Aard (Geanonimiseerd)"
+  },
+  {
+   "id": "b829afe1-78b9-46fb-9f68-d8b9c9a53524",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-12-omgevingsplan-wijziging-Bebouwde-kom-Waterschap-de-Dommel (Geanonimiseerd)"
+  },
+  {
+   "id": "8796b035-f741-4b56-9228-c74fc52ef14c",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-13-omgevingsplan-wijziging-Bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "bb644ec7-3bdd-4c70-aaf0-af5caaf67d17",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-14-wijziging-bestemming-perceel -van-Groen-naar-Bos-en-Natuur (Geanonimiseerd)"
+  },
+  {
+   "id": "dfdabbf7-a1c8-4978-bafc-bfb4a581ecdb",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-15-wijziging-bestemmingsplan-van-Groen-naar-Bos-en-Natuur (Geanonimiseerd)"
+  },
+  {
+   "id": "2f3d1d8f-54ce-4932-98d9-1e70004b7730",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-16-wijziging-bestemming-perceel-gedeelte-van-Groen-naar-Bos-en-Natuur (Geanonimiseerd)"
+  },
+  {
+   "id": "e97eddaf-703a-485e-b82b-d29b24d0d59e",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-2-omgevingsplan-wijziging-bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "2c1fdaaf-667f-4caf-8e14-861115aeb8b6",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-3-aanvulling-TRC-advocaten-omgevingsplan-wijziging-Bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "1e9d7627-f743-49d5-bdb9-ed4fdb9e1018",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-3a-TRC-Advocaten-omgevingsplan-wijziging-Bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "75bfd296-972d-440b-a9f4-def70d59c291",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-4-Rijkswaterstraat-omgevingsplan-wijziging-Bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "2d426f00-59ee-49e7-a792-984926946c36",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-6-aanvulling-omgevingsplan-wijziging-Bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "ad2efdef-9922-451e-9a3c-bd9732155946",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-6a-omgevingsplan-wijziging-Bebouwde-kom-Groen-naar-Bos-Natuur-AK-advocaten (Geanonimiseerd)"
+  },
+  {
+   "id": "2537e8e6-5232-45f8-8bd2-4e9f2a642a70",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-7-ontwerp-omgevingsplan-wijziging-Bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "2ebcaece-b5df-425f-b6fb-2cf97e694968",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-8-Waalre-omgevingsplan-wijziging Bebouwde-kom (Geanonimiseerd)"
+  },
+  {
+   "id": "062957ec-a06c-43b1-a7f4-7316b757403b",
+   "name": "2026-57-BD-Bijlage-1-Zienswijze-9-wijziging-bestemming-Groen-naar-Bos-Natuur (Geanonimiseerd)"
+  },
+  {
+   "id": "4be9e11e-a26a-4a02-a94b-a0e5822076df",
+   "name": "2026-57-BD-Bijlage-1Zienswijze-10-ontwerp-wijzigingsbesluit-omgevingsplan-Gemeenteblad-2026-nr-104268 (Geanonimiseerd)"
+  },
+  {
+   "id": "ccd6ede9-5c2b-4bce-acc7-50d06ebc03fa",
+   "name": "2026-57-BD-Bijlage-2-Nota-van-beantwoording-zienswijzen-en-ambtshalve-wijzigingen-'Bebouwde kom' (Geanonimiseerd)"
+  },
+  {
+   "id": "1f7cbd8b-00bf-4659-9223-442a13899287",
+   "name": "2026-57-BD-Bijlage-2-Nota-van-beantwoording-zienswijzen-en-ambtshalve-wijzigingen-'Bebouwde kom' (Geanonimiseerd)-geamendeerd"
+  },
+  {
+   "id": "ac39bf2d-877f-4657-822e-c1d78e6b1e73",
+   "name": "2026-57-BD-Raadsbesluit-vaststellen-omgevingsplan-Waalre-wijziging-'Bebouwde kom' "
+  },
+  {
+   "id": "1fcadc0d-52b2-4ed4-9705-1a3bec2f34b1",
+   "name": "2026-57-BD-Raadsvoorstel-vaststellen-omgevingsplan-Waalre-wijziging-'Bebouwde kom'"
+  },
+  {
+   "id": "95c64242-8873-481f-9ad2-f5e077257f6a",
+   "name": "2026-59-EM-Bijlage-1-Verlengingsvoorstel-Regionaal-Veiligheidsplan-Oost-Brabant-2027-2028"
+  },
+  {
+   "id": "ab33941d-3f3c-4869-9711-02fc4e5b7599",
+   "name": "2026-59-EM-Bijlage-2-Regionaal-Veiligheidsplan-Oost-Brabant-2023-2026"
+  },
+  {
+   "id": "2cedef8f-0082-44c5-b614-a4138654c06a",
+   "name": "2026-59-EM-Bijlage-3-Brief-geen-wensen-en-bedenkingen-verlengingsvoorstel-Regionaal-Veiligheidsplan-Oost-Brabant-2027-2028"
+  },
+  {
+   "id": "ad809d27-012c-460c-a684-2b6b5d24755b",
+   "name": "2026-59-EM-Bijlage-4-Sterkteverdeling-politie-eenheid-Oost-Brabant"
+  },
+  {
+   "id": "a84d990e-6304-46ef-ba06-5c207333934f",
+   "name": "2026-59-EM-Raadsbesluit-verlengingsvoorstel-Regionaal-Veiligheidsplan-Oost-Brabant-2027-2028"
+  },
+  {
+   "id": "1894b468-edce-4550-a04e-141a29d9f32b",
+   "name": "2026-59-EM-Raadsvoorstel-verlengingsvoorstel-Regionaal-Veiligheidsplan-Oost-Brabant-2027-2028"
+  },
+  {
+   "id": "e0b89518-f81e-498e-b526-5ce921e7a96a",
+   "name": "2026-60-DH-2026-08-17-Aanbiedingsbrief-gemeenten-instemmingsprocedure-wijziging-Gemeenschappelijke-Regeling-2026-GGD-Brabant-Zuidoost (Geanonimiseerd)"
+  }
+ ],
+ "ingekomen": [],
+ "fouten": [
+  "/bestuur-en-organisatie/gemeenteraad/vergaderingen/komende/: HTTP Error 500: Internal Server Error",
+  "/bestuur-en-organisatie/gemeenteraad/vergaderingen/archief/: HTTP Error 500: Internal Server Error",
+  "/bestuur-en-organisatie/gemeenteraad/vergaderingen/archief/2024: HTTP Error 500: Internal Server Error",
+  "/bestuur-en-organisatie/gemeenteraad/vergaderingen/archief/2025: HTTP Error 500: Internal Server Error",
+  "document 2026-11-05-Besluitenlijst-besluitvormende-raadsvergadering (b7a9997b-9b3c-45b5-ae25-a4341649a47f): HTTP Error 403: Forbidden"
+ ],
+ "uitgesteld": 75
+}
