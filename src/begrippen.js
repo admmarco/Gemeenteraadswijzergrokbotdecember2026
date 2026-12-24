@@ -101,7 +101,22 @@ const SKIP = "a, button, select, option, textarea, input, label, nav, .sdg, .beg
 let openKnop = null;
 let vast = false;
 let viaFocus = false;
+let sluitTimer = 0;
 let sluitSdg = () => {};
+
+function annuleerSluit() {
+  if (!sluitTimer) return;
+  clearTimeout(sluitTimer);
+  sluitTimer = 0;
+}
+
+function planSluit() {
+  annuleerSluit();
+  sluitTimer = setTimeout(() => {
+    sluitTimer = 0;
+    if (!vast) sluitBegrip();
+  }, 220);
+}
 
 export function koppelSdgSluiter(fn) {
   sluitSdg = fn;
@@ -184,10 +199,10 @@ function plaats(knop) {
   const width = box.offsetWidth;
   const height = box.offsetHeight;
   let left = rect.left;
-  let top = rect.bottom + 8;
+  let top = rect.bottom + 4;
   if (left + width > window.innerWidth - 12) left = window.innerWidth - width - 12;
   if (left < 12) left = 12;
-  if (top + height > window.innerHeight - 12) top = rect.top - height - 8;
+  if (top + height > window.innerHeight - 12) top = rect.top - height - 4;
   if (top < 12) top = 12;
   if (top + height > window.innerHeight - 12) top = Math.max(12, window.innerHeight - height - 12);
   box.style.left = `${left}px`;
@@ -198,9 +213,10 @@ function toon(knop, pin) {
   const begrip = OP_ID[knop.dataset.begrip];
   if (!begrip) return;
   sluitSdg();
+  annuleerSluit();
   const box = pop();
   box.hidden = false;
-  box.innerHTML = `<h3 id="begrip-pop-title">${esc(begrip.term)}</h3><p>${esc(begrip.uitleg)}</p><p class="begrip-meer"><a href="/begrippen">Alle begrippen</a></p>`;
+  box.innerHTML = `<h3 id="begrip-pop-title">${esc(begrip.term)}</h3><p>${esc(begrip.uitleg)}</p><p class="begrip-meer"><a href="/begrippen#${esc(begrip.id)}">Alle begrippen</a></p>`;
   if (openKnop && openKnop !== knop) {
     openKnop.setAttribute("aria-expanded", "false");
     openKnop.removeAttribute("aria-describedby");
@@ -214,8 +230,9 @@ function toon(knop, pin) {
   link?.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    const doel = link.getAttribute("href") || "/begrippen";
     sluitBegrip();
-    history.pushState({}, "", "/begrippen");
+    history.pushState({}, "", doel);
     window.dispatchEvent(new PopStateEvent("popstate"));
   });
 }
@@ -223,6 +240,7 @@ function toon(knop, pin) {
 export function sluitBegrip() {
   const box = pop();
   if (!box) return;
+  annuleerSluit();
   box.hidden = true;
   box.innerHTML = "";
   if (openKnop) {
@@ -238,8 +256,11 @@ export function bindBegrippen(root = document) {
   root.querySelectorAll("[data-begrip]").forEach((knop) => {
     if (knop.dataset.gebonden) return;
     knop.dataset.gebonden = "1";
-    knop.addEventListener("mouseenter", () => { if (!vast) toon(knop, false); });
-    knop.addEventListener("mouseleave", () => { if (!vast) sluitBegrip(); });
+    knop.addEventListener("mouseenter", () => {
+      annuleerSluit();
+      if (!vast) toon(knop, false);
+    });
+    knop.addEventListener("mouseleave", () => { if (!vast) planSluit(); });
     knop.addEventListener("focus", () => {
       viaFocus = true;
       toon(knop, true);
@@ -255,6 +276,9 @@ export function bindBegrippen(root = document) {
 }
 
 export function initBegrippen() {
+  const box = pop();
+  box?.addEventListener("mouseenter", annuleerSluit);
+  box?.addEventListener("mouseleave", () => { if (!vast) planSluit(); });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") sluitBegrip();
   });
@@ -280,7 +304,7 @@ export function paginaBegrippen() {
       </label>
       <p class="muted" id="begrip-telling">${items.length} begrippen</p>
       <div class="begrip-lijst" id="begrippen-lijst">
-        ${items.map((item) => `<article class="card" data-zoek="${esc(`${item.term} ${item.uitleg} ${item.vormen.join(" ")}`.toLowerCase())}"><h2>${esc(item.term)}</h2><p>${esc(item.uitleg)}</p></article>`).join("")}
+        ${items.map((item) => `<article class="card" id="begrip-${esc(item.id)}" data-zoek="${esc(`${item.term} ${item.uitleg} ${item.vormen.join(" ")}`.toLowerCase())}"><h2>${esc(item.term)}</h2><p>${esc(item.uitleg)}</p></article>`).join("")}
       </div>
     </section>`;
 }
@@ -298,7 +322,14 @@ export function bindBegrippenPagina() {
       kaart.hidden = !raak;
       if (raak) zichtbaar += 1;
     });
-    telling.textContent = `${zichtbaar} van de ${BEGRIPPEN.length} begrippen`;
+    if (!q) telling.textContent = `${BEGRIPPEN.length} begrippen`;
+    else if (!zichtbaar) telling.textContent = "Geen begrip gevonden.";
+    else telling.textContent = `${zichtbaar} van de ${BEGRIPPEN.length} begrippen`;
   };
   input.addEventListener("input", filter);
+  const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+  const kaart = id ? document.getElementById(`begrip-${id}`) : null;
+  if (!kaart) return;
+  kaart.classList.add("begrip-doel");
+  kaart.scrollIntoView({ block: "center" });
 }

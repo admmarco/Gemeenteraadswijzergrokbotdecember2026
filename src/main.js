@@ -845,7 +845,7 @@ async function render() {
       activeerBegrippen(app);
       bindLinks();
       bindBegrippenPagina();
-      window.scrollTo(0, 0);
+      if (!location.hash) window.scrollTo(0, 0);
       return;
     }
     if (deel.gemeente !== "waalre") {
