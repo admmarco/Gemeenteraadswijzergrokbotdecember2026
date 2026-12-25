@@ -14,7 +14,7 @@ De site geeft geen scores, rapportcijfers of rangordes van fracties.
 |---|---|
 | `public/data/municipalities.json` | Register van gemeenten en de twee lagen |
 | `public/data/sdg_targets.json` | Officiële SDG-targets |
-| `public/data/waalre/` | Bronbestanden van Waalre, ongewijzigd overgenomen uit het bronarchief |
+| `public/data/waalre/` | Bronbestanden van Waalre, ongewijzigd overgenomen uit het bronarchief. Een fractie kan een veld `website` hebben met de officiële site van die partij. |
 | `pipelines/waalre/` | Ophaal- en bouwscripts, SMART-C-scripts en de eerdere controle |
 
 Twee lagen:

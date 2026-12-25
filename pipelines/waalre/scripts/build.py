@@ -82,10 +82,10 @@ for d in sorted(alldocs.values(), key=lambda d: d["date"], reverse=True):
 print("documenten:", len(docs), "met tekst:", withtext)
 
 fracties = {
- "D66": {"naam": "D66", "kleur": "#2d8a3e"}, "VVD": {"naam": "VVD", "kleur": "#1f4fa3"},
- "PRO": {"naam": "PRO", "kleur": "#c0392b", "noot": "Combinatie van GroenLinks en PvdA. Tot de zomer van 2026 heette de fractie GL/PvdA; vóór de verkiezingen waren GL en PvdA aparte fracties."},
- "AWB": {"naam": "Aalst Waalre Belang", "kleur": "#d97a00"}, "CDA": {"naam": "CDA", "kleur": "#0d7a72"},
- "ZW14": {"naam": "Zelfstandig Waalre 14", "kleur": "#6b4fa0", "noot": "Lokale partij."},
+ "D66": {"naam": "D66", "kleur": "#2d8a3e", "website": "https://d66.nl/waalre/"}, "VVD": {"naam": "VVD", "kleur": "#1f4fa3", "website": "https://www.vvd.nl/gemeente-waalre/"},
+ "PRO": {"naam": "PRO", "kleur": "#c0392b", "website": "https://waalre.progressiefnederland.nl/", "noot": "Combinatie van GroenLinks en PvdA. Tot de zomer van 2026 heette de fractie GL/PvdA; vóór de verkiezingen waren GL en PvdA aparte fracties."},
+ "AWB": {"naam": "Aalst Waalre Belang", "kleur": "#d97a00", "website": "https://www.aalstwaalrebelang.nl/"}, "CDA": {"naam": "CDA", "kleur": "#0d7a72", "website": "https://www.cda.nl/noord-brabant/waalre/"},
+ "ZW14": {"naam": "Zelfstandig Waalre 14", "kleur": "#6b4fa0", "website": "https://zw14.nl/", "noot": "Lokale partij."},
  "GL": {"naam": "GroenLinks", "kleur": "#4c9a2a", "oud": True, "noot": "Aparte fractie tot de verkiezingen van maart 2026; daarna onderdeel van PRO."},
  "PvdA": {"naam": "PvdA", "kleur": "#b5121b", "oud": True, "noot": "Aparte fractie tot de verkiezingen van maart 2026; daarna onderdeel van PRO."},
 }

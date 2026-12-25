@@ -132,6 +132,15 @@ h3 { font-size: 1.2rem; }
 }
 .hero-card { padding: 22px; display: grid; gap: 12px; align-content: start; }
 .card { padding: 18px; }
+.fractie-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
 .grid-2, .grid-3, .grid-4 { display: grid; gap: 14px; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

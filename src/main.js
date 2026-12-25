@@ -133,6 +133,14 @@ function externe(url, label) {
   return `<a href="${esc(safe)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 }
 
+function fractieWebsite(info) {
+  const safe = veiligUrl(info?.website || "");
+  if (!safe) return "";
+  let host = "Website";
+  try { host = new URL(safe).hostname.replace(/^www\./, ""); } catch { host = "Website"; }
+  return `<a class="fractie-site" href="${esc(safe)}" target="_blank" rel="noopener noreferrer" aria-label="Website van ${esc(info.naam)}, opent in een nieuw tabblad">${esc(host)} <span aria-hidden="true">↗</span></a>`;
+}
+
 function bronTekst(tekst) {
   return esc(tekst || "")
     .replace(/\[([^\]]+)\]\(#b:([A-Za-z0-9._-]+)\)/g, '<a href="/waalre/besluiten/$2">$1</a>')
@@ -317,7 +325,10 @@ function paginaStart(w) {
       <h2>De raad 2026–2030</h2>
       <p>${totaal} zetels, zes fracties. De volgorde is die van de zetelverdeling, geen rangorde.</p>
       <div class="seats" aria-hidden="true">${Object.entries(zetels).map(([fractie, n]) => `<span title="${esc(data.fracties[fractie].naam)}" style="width:${(n / totaal) * 100}%;background:${esc(data.fracties[fractie].kleur)}"></span>`).join("")}</div>
-      <div class="grid-3">${Object.entries(zetels).map(([fractie, n]) => `<article class="card"><h3>${esc(data.fracties[fractie].naam)}</h3><p>${n} zetels</p>${data.fracties[fractie].noot ? `<p class="muted">${esc(data.fracties[fractie].noot)}</p>` : ""}</article>`).join("")}</div>
+      <div class="grid-3">${Object.entries(zetels).map(([fractie, n]) => {
+        const info = data.fracties[fractie] || { naam: fractie };
+        return `<article class="card"><h3>${esc(info.naam)}</h3><p>${n} zetels</p>${info.noot ? `<p class="muted">${esc(info.noot)}</p>` : ""}${fractieWebsite(info)}</article>`;
+      }).join("")}</div>
       <p class="muted">Tot 31 maart 2026 waren GroenLinks en PvdA aparte fracties. Daarna vormen zij samen PRO.</p>
     </section>
     ${volgend ? `<section class="section"><article class="card"><p class="eyebrow">Volgende vergadering in de agenda</p><h3>${esc(volgend.name)}</h3><p>${datum(volgend.date)}${volgend.time ? ` · ${esc(volgend.time)}` : ""}${volgend.place ? ` · ${esc(volgend.place)}` : ""}</p>${externe(volgend.url, "Bekijk de vergadering")}</article></section>` : ""}
